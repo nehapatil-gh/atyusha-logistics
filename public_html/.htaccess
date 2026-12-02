@@ -4,6 +4,10 @@ Options -Indexes -MultiViews
     Require all denied
 </FilesMatch>
 
+<FilesMatch "^(?:artisan|composer\.(?:json|lock)|phpunit\.xml|README(?:\..*)?)$">
+    Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
@@ -21,6 +25,9 @@ Options -Indexes -MultiViews
 
     # Do not expose dotfiles, including .env or .git files.
     RewriteRule (^|/)\. - [F,L]
+
+    # Protect Laravel application and dependency directories.
+    RewriteRule ^(?:app|bootstrap|config|database|resources|routes|storage|vendor|tests)(?:/|$) - [F,L,NC]
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d

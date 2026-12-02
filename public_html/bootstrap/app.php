@@ -20,4 +20,6 @@ $app = Application::configure(basePath: dirname(__DIR__))
         );
     })->create();
 
+$app->usePublicPath(dirname(__DIR__));
+
 return $app;
