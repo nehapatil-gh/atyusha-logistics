@@ -29,8 +29,8 @@ class AboutUsPageTest extends TestCase
             ->assertSee('Statutory compliance')
             ->assertSee('E-way billing support and commercial documentation are handled in line with logistics regulations, with POD and E-POD captured at delivery.')
             ->assertSee('images/atyusha-logo.jpg')
-            ->assertSee('href="' . route('home') . '"', false)
-            ->assertSee('href="' . route('about') . '" aria-current="page">About Us</a>', false)
+            ->assertSee('href="'.route('home').'"', false)
+            ->assertSee('href="'.route('about').'" aria-current="page">About Us</a>', false)
             ->assertSee('Menu')
             ->assertSee('Home')
             ->assertSee('About Us')
@@ -40,8 +40,8 @@ class AboutUsPageTest extends TestCase
             ->assertSee('Our Clients')
             ->assertSee('Contact')
             ->assertSee('Contacts')
-            ->assertSee('adinath.nimone14@gmail.com')
-            ->assertSee('(+91) 9043231050')
+            ->assertSee('AtyushaLogistics2@gmail.com')
+            ->assertSee('+91 985032058')
             ->assertSee('Socials')
             ->assertSee('Facebook')
             ->assertSee('Instagram')
@@ -60,6 +60,6 @@ class AboutUsPageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('href="#home" aria-current="page">Home</a>', false)
-            ->assertDontSee('href="' . route('about') . '" aria-current="page">About Us</a>', false);
+            ->assertDontSee('href="'.route('about').'" aria-current="page">About Us</a>', false);
     }
 }

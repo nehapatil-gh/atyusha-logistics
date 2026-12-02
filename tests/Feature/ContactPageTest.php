@@ -35,7 +35,8 @@ class ContactPageTest extends TestCase
             ->assertSee('Last-Mile Delivery')
             ->assertSee('Reverse Logistics')
             ->assertSee('Please do not submit sensitive or confidential information in this form.')
-            ->assertSee('Submit Request ↗')
+            ->assertSee('Submit Request')
+            ->assertSee('↗')
             ->assertSee('Complete Logistics Solutions. Reliable movement, responsible service, and logistics built around your business.')
             ->assertSee('Fleet &amp; Capacity', false)
             ->assertSee('© 2026 ATYUSHA LOGISTICS LLP. All rights reserved.');
@@ -65,6 +66,17 @@ class ContactPageTest extends TestCase
             ->assertSessionHasErrors(['name', 'phone', 'email', 'service']);
     }
 
+    public function test_quote_submission_rejects_non_indian_mobile_numbers(): void
+    {
+        $this->from(route('contact'))
+            ->post(route('contact.submit'), [
+                'name' => 'Atyusha Customer',
+                'phone' => '5123456789',
+            ])
+            ->assertRedirect(route('contact'))
+            ->assertSessionHasErrors(['phone']);
+    }
+
     public function test_valid_quote_is_saved_and_emailed(): void
     {
         config(['mail.default' => 'smtp']);
@@ -72,7 +84,7 @@ class ContactPageTest extends TestCase
 
         $this->post(route('contact.submit'), [
             'name' => 'Atyusha Customer',
-            'phone' => '+91 985032058',
+            'phone' => '+91 9850320058',
             'email' => 'customer@example.com',
             'company' => 'Customer Company',
             'service' => 'Full Truck Load (FTL)',
@@ -86,7 +98,7 @@ class ContactPageTest extends TestCase
         $this->assertDatabaseHas('contact_enquiries', [
             'name' => 'Atyusha Customer',
             'email' => 'customer@example.com',
-            'phone' => '+91 985032058',
+            'phone' => '+91 9850320058',
             'company' => 'Customer Company',
             'service' => 'Full Truck Load (FTL)',
             'details' => 'Origin, destination, cargo, timeline, etc.',
@@ -102,7 +114,7 @@ class ContactPageTest extends TestCase
 
         $this->post(route('contact.submit'), [
             'name' => 'Atyusha Customer',
-            'phone' => '+91 985032058',
+            'phone' => '+91 9850320058',
         ])
             ->assertRedirect(route('contact'))
             ->assertSessionMissing('error')
@@ -112,7 +124,7 @@ class ContactPageTest extends TestCase
         Mail::assertNothingSent();
         $this->assertDatabaseHas('contact_enquiries', [
             'name' => 'Atyusha Customer',
-            'phone' => '+91 985032058',
+            'phone' => '+91 9850320058',
         ]);
     }
 }

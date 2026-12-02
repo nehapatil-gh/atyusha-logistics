@@ -18,7 +18,7 @@ class NewsletterSubscriptionTest extends TestCase
             ->assertSee('id="newsletter-email"', false)
             ->assertSee('type="email"', false)
             ->assertSee('required', false)
-            ->assertSee('type="submit">Subscribe', false);
+            ->assertSee('<span data-submit-label>Subscribe</span>', false);
     }
 
     public function test_valid_email_is_saved_and_success_is_reported(): void

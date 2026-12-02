@@ -79,17 +79,36 @@
             <div class="site-footer__contact-column">
                 <div class="site-footer__contact">
                     <h2 class="site-footer__label">Contacts</h2>
-                    <a href="mailto:adinath.nimone14@gmail.com">
+                    <div class="site-footer__contact-item">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M19 10.1c0 5-7 10.2-7 10.2S5 15.1 5 10.1a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6" />
                         </svg>
-                        <span>adinath.nimone14@gmail.com</span>
-                    </a>
-                    <a href="tel:+919043231050">
+                        <span>Office No. 39, Mahaganapati Vyapar Sankul, Ranjangaon Ganpati, Pune, Maharashtra – 412209, India</span>
+                    </div>
+                    <a href="tel:+91985032058">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M7.2 3.8 4.5 5.2c-.8.4-1.1 1.4-.8 2.2 2.1 5.6 6.5 10 12.1 12.1.8.3 1.8 0 2.2-.8l1.4-2.7-4.1-2-1.6 2c-2.6-1.2-4.7-3.3-5.9-5.9l2-1.6-2-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        <span>(+91) 9043231050</span>
+                        <span>+91 985032058</span>
+                    </a>
+                    <a href="tel:+91712392332">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M7.2 3.8 4.5 5.2c-.8.4-1.1 1.4-.8 2.2 2.1 5.6 6.5 10 12.1 12.1.8.3 1.8 0 2.2-.8l1.4-2.7-4.1-2-1.6 2c-2.6-1.2-4.7-3.3-5.9-5.9l2-1.6-2-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>+91 712392332</span>
+                    </a>
+                    <a href="tel:+91970247847">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M7.2 3.8 4.5 5.2c-.8.4-1.1 1.4-.8 2.2 2.1 5.6 6.5 10 12.1 12.1.8.3 1.8 0 2.2-.8l1.4-2.7-4.1-2-1.6 2c-2.6-1.2-4.7-3.3-5.9-5.9l2-1.6-2-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>+91 970247847</span>
+                    </a>
+                    <a href="mailto:AtyushaLogistics2@gmail.com">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>AtyushaLogistics2@gmail.com</span>
                     </a>
                 </div>
             </div>
@@ -141,9 +160,17 @@
                     @csrf
                     <label for="newsletter-email">Email *</label>
                     <div class="newsletter-form__controls">
-                        <input id="newsletter-email" name="email" type="email" aria-label="Email *" autocomplete="email" value="{{ old('email') }}" required @error('email', 'newsletter') aria-invalid="true" @enderror>
-                        <button type="submit">Subscribe</button>
+                        <div class="newsletter-form__input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6" /><path d="m5 7 7 5.5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            <input id="newsletter-email" name="email" type="email" placeholder="you@company.com" aria-label="Email *" aria-describedby="newsletter-email-feedback" autocomplete="email" value="{{ old('email') }}" data-live-validate required @error('email', 'newsletter') aria-invalid="true" @enderror>
+                        </div>
+                        <button type="submit" data-loading-label="Subscribing...">
+                            <span data-submit-label>Subscribe</span>
+                            <span class="submit-arrow" aria-hidden="true">↗</span>
+                            <span class="submit-spinner" aria-hidden="true"></span>
+                        </button>
                     </div>
+                    <p class="newsletter-form__feedback" id="newsletter-email-feedback" data-field-feedback aria-live="polite"></p>
                     @error('email', 'newsletter')
                         <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ $message }}</p>
                     @enderror

@@ -2,7 +2,7 @@
 
 <article class="fleet-page__card">
     <div class="fleet-page__card-image">
-        <img src="{{ asset('images/fleet/' . $image) }}" alt="{{ $title }} vehicle illustration" loading="lazy">
+        <img src="{{ asset('images/atyusha-branded/fleet/' . $image) }}" alt="{{ $title }} ATYUSHA LOGISTICS LLP branded vehicle illustration" loading="lazy">
         <span class="fleet-page__card-arrow" aria-hidden="true">↗</span>
     </div>
     <div class="fleet-page__card-copy">

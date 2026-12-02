@@ -110,55 +110,84 @@
                     @csrf
                     <div class="quotation-form__grid">
                         <div class="form-field">
-                            <label for="contact-name">Your name <span>*</span></label>
-                            <input id="contact-name" name="name" type="text" placeholder="Full name" value="{{ old('name') }}" autocomplete="name" required @error('name') aria-invalid="true" @enderror>
+                            <div class="form-field__control">
+                                <input id="contact-name" name="name" type="text" placeholder=" " value="{{ old('name') }}" autocomplete="name" aria-describedby="contact-name-feedback" data-live-validate required @error('name') aria-invalid="true" @enderror>
+                                <label for="contact-name">Your name <span>*</span></label>
+                                <svg class="form-field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.6" /><path d="M5.5 20c.5-3.4 2.8-5.3 6.5-5.3s6 1.9 6.5 5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+                            </div>
                             @error('name')<p class="form-field__error">{{ $message }}</p>@enderror
+                            <p class="form-field__feedback" id="contact-name-feedback" data-field-feedback aria-live="polite"></p>
                         </div>
 
                         <div class="form-field">
-                            <label for="contact-phone">Phone <span>*</span></label>
-                            <input id="contact-phone" name="phone" type="tel" placeholder="Contact number" value="{{ old('phone') }}" autocomplete="tel" required @error('phone') aria-invalid="true" @enderror>
+                            <div class="form-field__control">
+                                <input id="contact-phone" name="phone" type="tel" placeholder=" " value="{{ old('phone') }}" autocomplete="tel" inputmode="tel" pattern="(?:(?:\+|00)91(?:\s|\.|-)?)?0?[6-9](?:(?:\s|\.|-)*\d){9}" maxlength="30" aria-describedby="contact-phone-feedback" data-live-validate required @error('phone') aria-invalid="true" @enderror>
+                                <label for="contact-phone">Phone <span>*</span></label>
+                                <svg class="form-field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7.2 3.8-2.7 1.4c-.8.4-1.1 1.4-.8 2.2 2.1 5.6 6.5 10 12.1 12.1.8.3 1.8 0 2.2-.8l1.4-2.7-4.1-2-1.6 2c-2.6-1.2-4.7-3.3-5.9-5.9l2-1.6-2-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </div>
                             @error('phone')<p class="form-field__error">{{ $message }}</p>@enderror
+                            <p class="form-field__feedback" id="contact-phone-feedback" data-field-feedback aria-live="polite"></p>
                         </div>
 
                         <div class="form-field">
-                            <label for="contact-email">Email</label>
-                            <input id="contact-email" name="email" type="email" placeholder="Email address" value="{{ old('email') }}" autocomplete="email" @error('email') aria-invalid="true" @enderror>
+                            <div class="form-field__control">
+                                <input id="contact-email" name="email" type="email" placeholder=" " value="{{ old('email') }}" autocomplete="email" aria-describedby="contact-email-feedback" data-live-validate @error('email') aria-invalid="true" @enderror>
+                                <label for="contact-email">Email</label>
+                                <svg class="form-field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6" /><path d="m5 7 7 5.5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </div>
                             @error('email')<p class="form-field__error">{{ $message }}</p>@enderror
+                            <p class="form-field__feedback" id="contact-email-feedback" data-field-feedback aria-live="polite"></p>
                         </div>
 
                         <div class="form-field">
-                            <label for="contact-company">Company</label>
-                            <input id="contact-company" name="company" type="text" placeholder="Company name" value="{{ old('company') }}" autocomplete="organization" @error('company') aria-invalid="true" @enderror>
+                            <div class="form-field__control">
+                                <input id="contact-company" name="company" type="text" placeholder=" " value="{{ old('company') }}" autocomplete="organization" aria-describedby="contact-company-feedback" data-live-validate @error('company') aria-invalid="true" @enderror>
+                                <label for="contact-company">Company</label>
+                                <svg class="form-field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6.5L12 3l8 3.5V20M2.5 20h19M8 8h1m6 0h1M8 11.5h1m6 0h1M8 15h1m6 0h1m-4.5 5v-4h3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </div>
                             @error('company')<p class="form-field__error">{{ $message }}</p>@enderror
+                            <p class="form-field__feedback" id="contact-company-feedback" data-field-feedback aria-live="polite"></p>
                         </div>
 
                         <div class="form-field quotation-form__field--full">
-                            <label for="contact-service">Service required</label>
-                            <select id="contact-service" name="service" @error('service') aria-invalid="true" @enderror>
-                                <option value="" disabled @selected(old('service') === null || ! in_array(old('service'), $services, true))>Select a service</option>
-                                @foreach ($services as $service)
-                                    <option value="{{ $service }}" @selected(old('service') === $service)>{{ $service }}</option>
-                                @endforeach
-                            </select>
+                            <label class="form-field__static-label" for="contact-service">Service required</label>
+                            <div class="form-field__control form-field__control--select">
+                                <select id="contact-service" name="service" aria-describedby="contact-service-feedback" data-live-validate @error('service') aria-invalid="true" @enderror>
+                                    <option value="" @selected(old('service') === null || ! in_array(old('service'), $services, true))>Select a service</option>
+                                    @foreach ($services as $service)
+                                        <option value="{{ $service }}" @selected(old('service') === $service)>{{ $service }}</option>
+                                    @endforeach
+                                </select>
+                                <svg class="form-field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 9 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </div>
                             @error('service')<p class="form-field__error">{{ $message }}</p>@enderror
+                            <p class="form-field__feedback" id="contact-service-feedback" data-field-feedback aria-live="polite"></p>
                         </div>
 
                         <div class="form-field quotation-form__field--full">
-                            <label for="contact-details">Requirement details</label>
-                            <textarea id="contact-details" name="details" rows="4" placeholder="Origin, destination, cargo, timeline, etc." @error('details') aria-invalid="true" @enderror>{{ old('details') }}</textarea>
+                            <label class="form-field__static-label" for="contact-details">Requirement details</label>
+                            <textarea id="contact-details" name="details" rows="5" placeholder="Origin, destination, cargo, timeline, etc." aria-describedby="contact-details-feedback" data-live-validate @error('details') aria-invalid="true" @enderror>{{ old('details') }}</textarea>
                             @error('details')<p class="form-field__error">{{ $message }}</p>@enderror
+                            <p class="form-field__feedback" id="contact-details-feedback" data-field-feedback aria-live="polite"></p>
                         </div>
 
                         <div class="form-field quotation-form__field--full">
-                            <label for="contact-website">Website</label>
-                            <input id="contact-website" name="website" type="url" placeholder="Website" value="{{ old('website') }}" autocomplete="url" @error('website') aria-invalid="true" @enderror>
+                            <div class="form-field__control">
+                                <input id="contact-website" name="website" type="url" placeholder=" " value="{{ old('website') }}" autocomplete="url" aria-describedby="contact-website-feedback" data-live-validate @error('website') aria-invalid="true" @enderror>
+                                <label for="contact-website">Website</label>
+                                <svg class="form-field__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" /><path d="M3.8 12h16.4M12 3.5c2.1 2.3 3.1 5.1 3.1 8.5s-1 6.2-3.1 8.5C9.9 18.2 8.9 15.4 8.9 12s1-6.2 3.1-8.5Z" stroke="currentColor" stroke-width="1.5" /></svg>
+                            </div>
                             @error('website')<p class="form-field__error">{{ $message }}</p>@enderror
+                            <p class="form-field__feedback" id="contact-website-feedback" data-field-feedback aria-live="polite"></p>
                         </div>
                     </div>
 
                     <p class="quotation-form__disclaimer">Please do not submit sensitive or confidential information in this form.</p>
-                    <button class="quotation-form__submit" type="submit">Submit Request ↗</button>
+                    <button class="quotation-form__submit" type="submit" data-loading-label="Sending request...">
+                        <span data-submit-label>Submit Request</span>
+                        <span class="submit-arrow" aria-hidden="true">↗</span>
+                        <span class="submit-spinner" aria-hidden="true"></span>
+                    </button>
                 </form>
             </section>
         </div>

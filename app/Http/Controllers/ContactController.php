@@ -32,7 +32,7 @@ class ContactController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9][0-9\s().-]{6,23}$/'],
+            'phone' => ['required', 'string', 'max:30', 'regex:/^(?:(?:\+|00)91(?:\s|\.|-)?)?0?[6-9](?:(?:\s|\.|-)*\d){9}$/'],
             'email' => ['nullable', 'email:rfc', 'max:254'],
             'company' => ['nullable', 'string', 'max:160'],
             'service' => ['nullable', Rule::in(self::SERVICES)],
