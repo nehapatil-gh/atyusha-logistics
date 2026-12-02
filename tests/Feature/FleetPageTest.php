@@ -8,7 +8,7 @@ class FleetPageTest extends TestCase
 {
     public function test_fleet_page_renders_vehicle_categories_load_options_and_footer(): void
     {
-        $this->get('/fleet')
+        $response = $this->get('/fleet')
             ->assertOk()
             ->assertViewIs('pages.fleet')
             ->assertSee('FLEET & CAPACITY')
@@ -17,13 +17,17 @@ class FleetPageTest extends TestCase
             ->assertSee('Vehicle capability across a range of transport requirements.')
             ->assertSee('Vehicle categories')
             ->assertSee('Available capacity depends on route, timing, load requirements and current operations. Contact us to confirm availability.')
-            ->assertSee('Tata Ace')
-            ->assertSee('Tata 407')
-            ->assertSee('Tata 709 / 909')
-            ->assertSee('22 FT vehicles')
-            ->assertSee('Container trucks')
-            ->assertSee('Transport option for different shipment and route needs.', false)
-            ->assertSee('href="' . route('contact') . '#quote"', false)
+            ->assertSee('images/fleet/tata-ace.jpg', false)
+            ->assertSee('images/fleet/tata-407.jpg', false)
+            ->assertSee('images/fleet/tata-709-909.jpg', false)
+            ->assertSee('images/fleet/indian-22ft-truck.jpg', false)
+            ->assertSee('images/fleet/indian-container-truck.jpg', false)
+            ->assertSee('alt="A loaded Tata Ace mini truck carrying pipes and goods on a road in Tamil Nadu, India."', false)
+            ->assertDontSee('atyusha-branded/fleet', false)
+            ->assertDontSee('Transport option for different shipment and route needs.', false)
+            ->assertDontSee('fleet-page__card-copy', false)
+            ->assertDontSee('fleet-page__card-arrow', false)
+            ->assertSee('href="'.route('contact').'#quote"', false)
             ->assertSee('Request Capacity ↗')
             ->assertSee('Complete Logistics Solutions. Reliable movement, responsible service, and logistics built around your business.')
             ->assertSee('Atyusha Logistics LLP')
@@ -32,13 +36,15 @@ class FleetPageTest extends TestCase
             ->assertSee('+91 970247847')
             ->assertSee('AtyushaLogistics2@gmail.com')
             ->assertSee('© 2026 Atyusha Logistics LLP. All rights reserved.');
+
+        $this->assertSame(5, substr_count($response->getContent(), 'class="fleet-page__card"'));
     }
 
     public function test_fleet_page_link_targets_the_contact_quote_section(): void
     {
         $this->get('/fleet')
             ->assertOk()
-            ->assertSee('href="' . route('contact') . '#quote"', false);
+            ->assertSee('href="'.route('contact').'#quote"', false);
 
         $this->get('/contact')
             ->assertOk()
@@ -49,6 +55,6 @@ class FleetPageTest extends TestCase
     {
         $this->get('/fleet')
             ->assertOk()
-            ->assertSee('href="' . route('fleet') . '" aria-current="page">Fleet &amp; Infrastructure</a>', false);
+            ->assertSee('href="'.route('fleet').'" aria-current="page">Fleet &amp; Infrastructure</a>', false);
     }
 }

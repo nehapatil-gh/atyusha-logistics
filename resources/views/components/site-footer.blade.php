@@ -117,14 +117,6 @@
                 <h2 class="site-footer__label">Socials</h2>
                 <ul class="site-footer__socials">
                     <li>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M14.2 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.2-1.3 1.4-1.3h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v1.9H8.8V13h2.4v7h3Z" fill="currentColor" />
-                            </svg>
-                            <span>Facebook</span>
-                        </a>
-                    </li>
-                    <li>
                         <a href="https://www.instagram.com/vakratundtransport2791?avpt=MTVtMDFlOWY0am5iaw==" target="_blank" rel="noopener noreferrer">
                             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                 <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.7" />
@@ -132,14 +124,6 @@
                                 <circle cx="17.5" cy="6.8" r="1" fill="currentColor" />
                             </svg>
                             <span>Instagram</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M14 4v10.1a3.1 3.1 0 1 1-2.5-3.05V8.5a6.2 6.2 0 1 0 5.7 6.18V9.7a7.1 7.1 0 0 0 3.3.8V7.4A4.5 4.5 0 0 1 16 4h-2Z" fill="currentColor" />
-                            </svg>
-                            <span>TikTok</span>
                         </a>
                     </li>
                     <li>

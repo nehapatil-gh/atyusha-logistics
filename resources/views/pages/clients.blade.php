@@ -15,19 +15,11 @@
     <section class="clients-page-section section" aria-labelledby="clients-page-list-title">
         <div class="container">
             <div class="clients-page-section__heading">
+                <p class="eyebrow">Our Trusted Partners</p>
                 <h2 id="clients-page-list-title">Customer partners</h2>
             </div>
 
-            <div class="clients-page__grid">
-                <x-client-partner-card name="Britannia Industries Ltd." />
-                <x-client-partner-card name="ITC Ltd." />
-                <x-client-partner-card name="Whirlpool of India" />
-                <x-client-partner-card name="LG Electronics" />
-                <x-client-partner-card name="Minds Corp. Ltd." />
-                <x-client-partner-card name="Atharva Metal Pvt. Ltd." />
-            </div>
-
-            <p class="clients-page__disclaimer">Client names are listed as supplied in the company profile. Confirm logo and name usage permissions before publication.</p>
+            <x-client-partner-marquee />
         </div>
     </section>
 

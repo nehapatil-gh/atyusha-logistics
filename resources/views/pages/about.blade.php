@@ -17,8 +17,8 @@
             <div class="about-history__image-wrap">
                 <img
                     class="about-history__image"
-                    src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
-                    alt="Road freight truck"
+                    src="{{ asset('images/fleet/indian-cargo-truck.jpg') }}"
+                    alt="Close view of a commercial cargo truck on an Indian road near Deeg, Uttar Pradesh."
                     loading="lazy"
                 >
             </div>

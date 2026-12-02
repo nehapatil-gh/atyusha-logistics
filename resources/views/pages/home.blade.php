@@ -8,16 +8,8 @@
         <section class="hero" id="home" aria-labelledby="hero-title">
             <img
                 class="hero__image"
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=2200&amp;q=85"
-                srcset="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1600&amp;q=82 1600w, https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=2200&amp;q=85 2200w"
-                sizes="100vw"
-                alt=""
-                fetchpriority="high"
-            >
-            <img
-                class="hero__truck"
-                src="{{ asset('images/atyusha-branded/atyusha-container-truck.webp') }}"
-                alt="ATYUSHA LOGISTICS LLP branded container truck"
+                src="{{ asset('images/fleet/indian-highway-truck.jpg') }}"
+                alt="Ashok Leyland cargo truck travelling on an Indian highway."
                 fetchpriority="high"
             >
             <div class="hero__shade" aria-hidden="true"></div>
@@ -164,31 +156,35 @@
 
                 <div class="fleet-showcase__grid">
                     <a class="fleet-card" href="{{ route('fleet') }}" data-reveal>
-                        <span class="fleet-card__image"><img src="{{ asset('images/atyusha-branded/fleet/tata-ace.svg') }}" alt="" loading="lazy"></span>
+                        <span class="fleet-card__image"><img src="{{ asset('images/fleet/tata-ace.jpg') }}" alt="A loaded Tata Ace mini truck on an Indian road." loading="lazy"></span>
                         <span class="fleet-card__copy"><strong>Tata Ace</strong><small>Light commercial vehicle</small></span>
                         <span class="fleet-card__arrow" aria-hidden="true">↗</span>
                     </a>
                     <a class="fleet-card" href="{{ route('fleet') }}" data-reveal>
-                        <span class="fleet-card__image"><img src="{{ asset('images/atyusha-branded/fleet/tata-407.svg') }}" alt="" loading="lazy"></span>
+                        <span class="fleet-card__image"><img src="{{ asset('images/fleet/tata-407.jpg') }}" alt="A blue Tata 407 cargo truck parked in Maharashtra, India." loading="lazy"></span>
                         <span class="fleet-card__copy"><strong>Tata 407</strong><small>Medium commercial vehicle</small></span>
                         <span class="fleet-card__arrow" aria-hidden="true">↗</span>
                     </a>
                     <a class="fleet-card" href="{{ route('fleet') }}" data-reveal>
-                        <span class="fleet-card__image"><img src="{{ asset('images/atyusha-branded/fleet/tata-709-909.svg') }}" alt="" loading="lazy"></span>
+                        <span class="fleet-card__image"><img src="{{ asset('images/fleet/tata-709-909.jpg') }}" alt="A decorated Tata cargo truck on an Indian highway near Deeg, Uttar Pradesh." loading="lazy"></span>
                         <span class="fleet-card__copy"><strong>Tata 709 / 909</strong><small>Regional freight movement</small></span>
                         <span class="fleet-card__arrow" aria-hidden="true">↗</span>
                     </a>
                     <a class="fleet-card" href="{{ route('fleet') }}" data-reveal>
-                        <span class="fleet-card__image"><img src="{{ asset('images/atyusha-branded/fleet/22-ft-vehicles.svg') }}" alt="" loading="lazy"></span>
+                        <span class="fleet-card__image"><img src="{{ asset('images/fleet/indian-22ft-truck.jpg') }}" alt="A TATA freight truck travelling on a highway in Sawaimadhopur, Rajasthan, India." loading="lazy"></span>
                         <span class="fleet-card__copy"><strong>22 FT vehicles</strong><small>Full-body capacity</small></span>
                         <span class="fleet-card__arrow" aria-hidden="true">↗</span>
                     </a>
                     <a class="fleet-card fleet-card--wide" href="{{ route('fleet') }}" data-reveal>
-                        <span class="fleet-card__image"><img src="{{ asset('images/atyusha-branded/fleet/container-trucks.svg') }}" alt="" loading="lazy"></span>
+                        <span class="fleet-card__image"><img src="{{ asset('images/fleet/indian-container-truck.jpg') }}" alt="A commercial truck carrying a shipping container on an Indian city road." loading="lazy"></span>
                         <span class="fleet-card__copy"><strong>Container trucks</strong><small>Container and heavy haulage</small></span>
                         <span class="fleet-card__arrow" aria-hidden="true">↗</span>
                     </a>
                 </div>
+                <p class="fleet-photo-credit">
+                    Tata Ace photo by <a href="https://commons.wikimedia.org/wiki/File:Tata_Ace_Mini_Truck_(1).JPG" target="_blank" rel="noopener noreferrer">SnapMeUp via Wikimedia Commons</a>,
+                    licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+                </p>
                 <div class="fleet-showcase__note">
                     <p>Tata Ace, Tata 407 and Tata 709/909, 22 FT vehicles and container trucks support different transport requirements.</p>
                     <a class="text-link" href="{{ route('fleet') }}">Explore the fleet <span aria-hidden="true">↗</span></a>
@@ -249,20 +245,12 @@
             <div class="container">
                 <div class="client-showcase__heading" data-reveal>
                     <div>
-                        <p class="eyebrow">Customer partners</p>
+                        <p class="eyebrow">Our Trusted Partners</p>
                         <h2 class="section-heading" id="clients-title">Trusted across industries.</h2>
                     </div>
                     <a class="text-link" href="{{ route('clients') }}">Meet our clients <span aria-hidden="true">↗</span></a>
                 </div>
-                <div class="client-showcase__logos" aria-label="Customer names listed in the company profile">
-                    <span data-reveal>Britannia Industries Ltd.</span>
-                    <span data-reveal>ITC Ltd.</span>
-                    <span data-reveal>Whirlpool of India</span>
-                    <span data-reveal>LG Electronics</span>
-                    <span data-reveal>Minds Corp. Ltd.</span>
-                    <span data-reveal>Atharva Metal Pvt. Ltd.</span>
-                </div>
-                <p class="client-showcase__note">Client names are listed as supplied in the company profile.</p>
+                <x-client-partner-marquee direction="right-to-left" variant="homepage" />
             </div>
         </section>
 

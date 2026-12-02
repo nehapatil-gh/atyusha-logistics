@@ -21,29 +21,24 @@
 
             <div class="fleet-page__grid">
                 <x-fleet-vehicle-card
-                    title="Tata Ace"
-                    image="tata-ace.svg"
-                    description="Transport option for different shipment and route needs."
+                    image="tata-ace.jpg"
+                    image-alt="A loaded Tata Ace mini truck carrying pipes and goods on a road in Tamil Nadu, India."
                 />
                 <x-fleet-vehicle-card
-                    title="Tata 407"
-                    image="tata-407.svg"
-                    description="Transport option for different shipment and route needs."
+                    image="tata-407.jpg"
+                    image-alt="A red India Post commercial mail van photographed in Karnataka, India."
                 />
                 <x-fleet-vehicle-card
-                    title="Tata 709 / 909"
-                    image="tata-709-909.svg"
-                    description="Transport option for different shipment and route needs."
+                    image="tata-709-909.jpg"
+                    image-alt="An Indian medium-duty cargo truck travelling on a highway in Rajasthan."
                 />
                 <x-fleet-vehicle-card
-                    title="22 FT vehicles"
-                    image="22-ft-vehicles.svg"
-                    description="Transport option for different shipment and route needs."
+                    image="indian-22ft-truck.jpg"
+                    image-alt="An Ashok Leyland cargo truck with a tarpaulin-covered load on an Indian highway."
                 />
                 <x-fleet-vehicle-card
-                    title="Container trucks"
-                    image="container-trucks.svg"
-                    description="Transport option for different shipment and route needs."
+                    image="indian-container-truck.jpg"
+                    image-alt="An Indian Tata freight truck with an enclosed cargo body on the Deeg expressway."
                 />
             </div>
         </div>
