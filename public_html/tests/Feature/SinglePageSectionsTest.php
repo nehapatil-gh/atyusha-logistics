@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\ServicesController;
+use App\Providers\AppServiceProvider;
+use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -173,5 +175,47 @@ class SinglePageSectionsTest extends TestCase
         $this->assertStringContainsString('<strong>5</strong> vehicle categories', $fleetSection);
         $this->assertSame(5, substr_count($fleetSection, '<span class="fleet-x__num"'));
         $this->assertStringNotContainsString('fleet-x__badge', $fleetSection);
+    }
+
+    public function test_every_local_image_referenced_on_the_home_page_exists(): void
+    {
+        $content = $this->get('/')->assertOk()->getContent();
+
+        preg_match_all('#'.preg_quote(url('/'), '#').'/([^\s"\'<>,]+\.(?:webp|jpe?g|png|svg|ico|gif))#i', str_replace('\\/', '/', $content), $matches);
+        $imagePaths = array_unique($matches[1]);
+
+        $this->assertGreaterThan(20, count($imagePaths));
+
+        foreach ($imagePaths as $imagePath) {
+            $directoryListing = scandir(dirname(public_path($imagePath))) ?: [];
+
+            $this->assertContains(basename($imagePath), $directoryListing, "Referenced image is missing or differs in letter case: {$imagePath}");
+        }
+    }
+
+    public function test_image_urls_and_redirects_use_https_behind_an_https_proxy(): void
+    {
+        $host = parse_url(url('/'), PHP_URL_HOST).(parse_url(url('/'), PHP_URL_PORT) ? ':'.parse_url(url('/'), PHP_URL_PORT) : '');
+
+        $content = $this->withHeaders(['X-Forwarded-Proto' => 'https'])->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('srcset="https://'.$host.'/images/', $content);
+        $this->assertStringContainsString('https://'.$host.'/images/atyusha-branded/hero-truck-960.webp', $content);
+        $this->assertStringNotContainsString('http://'.$host.'/', $content);
+
+        $this->withHeaders(['X-Forwarded-Proto' => 'https'])
+            ->get('/fleet')
+            ->assertMovedPermanently()
+            ->assertRedirect('https://'.$host.'#fleet');
+    }
+
+    public function test_an_https_app_url_forces_https_links(): void
+    {
+        config(['app.url' => 'https://atyusha-logistics.test']);
+        (new AppServiceProvider($this->app))->boot();
+
+        $this->assertStringStartsWith('https://', asset('images/atyusha-branded/hero-truck.webp'));
+
+        URL::forceScheme(null);
     }
 }
