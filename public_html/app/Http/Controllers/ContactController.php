@@ -8,7 +8,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
-use Illuminate\View\View;
 use InvalidArgumentException;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
@@ -22,11 +21,6 @@ class ContactController extends Controller
         'Last-Mile Delivery',
         'Reverse Logistics',
     ];
-
-    public function show(): View
-    {
-        return view('pages.contact', ['services' => self::SERVICES]);
-    }
 
     public function store(Request $request): RedirectResponse
     {
@@ -66,7 +60,7 @@ class ContactController extends Controller
             }
         }
 
-        $response = to_route('contact')
+        $response = redirect()->to(route('home').'#contact')
             ->with('success', 'Thank you for contacting Atyusha Logistics. Your enquiry has been submitted successfully. Our team will get back to you soon.');
 
         if ($notificationWarning !== null) {

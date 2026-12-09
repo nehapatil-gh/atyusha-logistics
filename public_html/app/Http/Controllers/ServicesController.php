@@ -2,86 +2,125 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\View\View;
-
 class ServicesController extends Controller
 {
     /**
-     * @var list<array{number: string, title: string, type: string, description: string, image: string, alt: string, width: int, height: int, position: string}>
+     * @var list<array{number: string, slug: string, title: string, type: string, description: string, points: list<string>, vehicles: string, cta: string, image: string, alt: string, width: int, height: int, position: string}>
      */
-    private const SERVICES = [
+    public const SERVICES = [
         [
             'number' => '01',
+            'slug' => 'full-truck-load',
             'title' => 'Full Truck Load (FTL)',
             'type' => 'Dedicated vehicle',
             'description' => 'Full truck load transportation across India with a dedicated vehicle for your consignment, moving bulk industrial and commercial cargo point to point on a single schedule.',
-            'image' => 'indian-highway-truck.jpg',
-            'alt' => 'Ashok Leyland tractor-trailer with a fully tarpaulin-covered load travelling on an Indian highway.',
-            'width' => 1400,
-            'height' => 1050,
-            'position' => '38% 50%',
+            'points' => [
+                'One vehicle dedicated to your consignment',
+                'Point-to-point movement on a single schedule',
+                'Bulk industrial and commercial cargo',
+            ],
+            'vehicles' => '22 FT vehicles, container trucks',
+            'cta' => 'Request an FTL quote',
+            'image' => 'images/photos/highway-freight.webp',
+            'alt' => 'Freight trucks travelling on an open highway for full truck load transport.',
+            'width' => 1920,
+            'height' => 1280,
+            'position' => '30% 50%',
         ],
         [
             'number' => '02',
+            'slug' => 'part-truck-load',
             'title' => 'Part Truck Load (PTL)',
             'type' => 'Shared capacity',
             'description' => 'Part truck load services for smaller consignments, consolidated with compatible loads on shared routes so your goods move without waiting to fill a full truck.',
-            'image' => 'tata-407-truck.jpg',
-            'alt' => 'Tata light commercial truck with a tarpaulin-covered part load parked at an Indian depot.',
-            'width' => 1280,
-            'height' => 720,
-            'position' => '55% 60%',
+            'points' => [
+                'Pay for the space your consignment needs',
+                'Consolidated with compatible loads on shared routes',
+                'No waiting to fill a full truck',
+            ],
+            'vehicles' => 'Tata 407, Tata 709 / 909',
+            'cta' => 'Request a PTL quote',
+            'image' => 'images/photos/loading-dock.webp',
+            'alt' => 'Palletised goods being loaded at a warehouse loading dock for shared part truck load movement.',
+            'width' => 1920,
+            'height' => 1280,
+            'position' => '55% 50%',
         ],
         [
             'number' => '03',
+            'slug' => 'primary-transportation',
             'title' => 'Primary Transportation',
             'type' => 'Plant to warehouse',
             'description' => 'Primary freight transportation from manufacturing plants and suppliers to warehouses and depots, planned around your production schedules and route requirements.',
-            'image' => 'container-truck-nh17.jpg',
-            'alt' => 'Indian container truck carrying a shipping container along a highway.',
-            'width' => 1280,
-            'height' => 1018,
-            'position' => '50% 55%',
+            'points' => [
+                'Plant and supplier to warehouse or depot',
+                'Planned around production schedules',
+                'Vehicles matched to route and cargo',
+            ],
+            'vehicles' => '22 FT vehicles, container trucks',
+            'cta' => 'Plan primary movement',
+            'image' => 'images/photos/container-yard.webp',
+            'alt' => 'Container trucks and shipping containers at a freight yard for primary transportation.',
+            'width' => 1920,
+            'height' => 1078,
+            'position' => '62% 50%',
         ],
         [
             'number' => '04',
+            'slug' => 'secondary-distribution',
             'title' => 'Secondary Distribution',
             'type' => 'Depot to market',
             'description' => 'Secondary distribution logistics that move goods from warehouses and depots onward to distributors, dealers and regional markets, coordinated with your team.',
-            'image' => 'tata-709-909.jpg',
-            'alt' => 'Tata box-body goods carrier on an Indian expressway.',
-            'width' => 1400,
-            'height' => 933,
-            'position' => '62% 55%',
+            'points' => [
+                'Warehouse and depot to distributors and dealers',
+                'Regional market coverage across Maharashtra and India',
+                'Dispatch coordinated with your team',
+            ],
+            'vehicles' => 'Tata 407, Tata 709 / 909',
+            'cta' => 'Plan distribution',
+            'image' => 'images/photos/warehouse-racks.webp',
+            'alt' => 'Warehouse aisle with high racks of palletised stock ready for secondary distribution.',
+            'width' => 1920,
+            'height' => 1280,
+            'position' => '50% 50%',
         ],
         [
             'number' => '05',
+            'slug' => 'last-mile-delivery',
             'title' => 'Last-Mile Delivery',
             'type' => 'Final delivery',
             'description' => 'Last mile delivery services using light commercial vehicles such as the Tata Ace, taking goods to the business or customer address with POD captured at delivery.',
-            'image' => 'tata-ace.jpg',
-            'alt' => 'Tata Ace mini truck loaded with boxed goods, water tanks and pipes for local delivery.',
+            'points' => [
+                'Light commercial vehicles such as the Tata Ace',
+                'Delivery to the business or customer address',
+                'POD captured at delivery',
+            ],
+            'vehicles' => 'Tata Ace',
+            'cta' => 'Request last-mile delivery',
+            'image' => 'images/atyusha-branded/atyusha-tata-ace-ev.webp',
+            'alt' => 'ATYUSHA LOGISTICS LLP branded Tata Ace EV mini truck on a last-mile delivery run.',
             'width' => 1920,
-            'height' => 1440,
-            'position' => '45% 60%',
+            'height' => 1314,
+            'position' => '42% 58%',
         ],
         [
             'number' => '06',
+            'slug' => 'reverse-logistics',
             'title' => 'Reverse Logistics',
             'type' => 'Returns and recovery',
             'description' => 'Reverse logistics services for returned goods, packaging and materials, collected from the market and moved back to your warehouse or plant.',
-            'image' => 'indian-cargo-truck.jpg',
-            'alt' => 'Loaded Indian goods trucks lined up at the roadside, seen from the rear.',
-            'width' => 1400,
-            'height' => 933,
-            'position' => '72% 50%',
+            'points' => [
+                'Returned goods, packaging and materials',
+                'Collected from the market',
+                'Moved back to your warehouse or plant',
+            ],
+            'vehicles' => 'Matched to the return volume',
+            'cta' => 'Plan reverse logistics',
+            'image' => 'images/photos/returns-cartons.webp',
+            'alt' => 'Stacked cartons being sorted for return movement in a reverse logistics operation.',
+            'width' => 1920,
+            'height' => 1280,
+            'position' => '58% 55%',
         ],
     ];
-
-    public function index(): View
-    {
-        return view('pages.services', [
-            'services' => self::SERVICES,
-        ]);
-    }
 }

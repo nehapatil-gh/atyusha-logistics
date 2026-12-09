@@ -36,11 +36,11 @@ class HomePageTest extends TestCase
             ->assertSee('₹3 Cr')
             ->assertSee('Freight transportation services')
             ->assertSeeText('Road transport services for every load size')
-            ->assertSee('Full truck load (FTL) transport')
-            ->assertSee('Part truck load (PTL) transport')
-            ->assertSee('Primary transportation')
-            ->assertSee('Secondary distribution')
-            ->assertSee('Last-mile delivery')
+            ->assertSee('Full Truck Load (FTL)')
+            ->assertSee('Part Truck Load (PTL)')
+            ->assertSee('Primary Transportation')
+            ->assertSee('Secondary Distribution')
+            ->assertSee('Last-Mile Delivery')
             ->assertSeeText('Vehicles matched to the cargo')
             ->assertSee('Dispatch coordination')
             ->assertSee('Road safety and vehicle readiness')
@@ -50,18 +50,12 @@ class HomePageTest extends TestCase
             ->assertSee('Growth since 2015')
             ->assertSee('ATYUSHA LOGISTICS LLP founded to coordinate road freight for industrial cargo.')
             ->assertSee('4000+ vehicle placements and 30+ customers supported by 24/7 operational support and MIS reporting.')
-            ->assertSeeText('Request a freight quote')
-            ->assertSee(route('about'), false)
-            ->assertSee(route('services'), false)
-            ->assertSee(route('fleet'), false)
-            ->assertSee(route('clients'), false)
-            ->assertSee(route('contact'), false)
-            ->assertSee('images/fleet/indian-highway-truck.jpg', false)
-            ->assertSee('images/fleet/tata-ace.jpg', false)
-            ->assertSee('images/fleet/tata-407-truck.jpg', false)
-            ->assertSee('images/fleet/tata-909-truck.jpg', false)
-            ->assertSee('images/fleet/indian-container-truck.jpg', false)
-            ->assertSee('images/fleet/container-truck-nh17.jpg', false)
+            ->assertSee('href="#about"', false)
+            ->assertSee('href="#services"', false)
+            ->assertSee('href="#fleet"', false)
+            ->assertSee('href="#clients"', false)
+            ->assertSee('href="#contact"', false)
+            ->assertDontSee('images/fleet/', false)
             ->assertDontSee('atyusha-branded/fleet', false)
             ->assertDontSee('atyusha-container-truck.webp', false)
             ->assertDontSee('fleet-photo-credit', false)
@@ -77,7 +71,7 @@ class HomePageTest extends TestCase
             ->assertSee('Instagram')
             ->assertDontSee('TikTok')
             ->assertSee('WhatsApp')
-            ->assertSeeInOrder(['Designed by Ventar Solutions', '&copy; 2026', 'ATYUSHA LOGISTICS LLP', 'All rights reserved.'], false);
+            ->assertSeeInOrder(['Designed and Developed by Ventar Solutions', '&copy; 2026', 'ATYUSHA LOGISTICS LLP', 'All rights reserved.'], false);
     }
 
     public function test_homepage_has_seo_metadata_single_h1_and_verified_structured_data(): void
@@ -100,30 +94,17 @@ class HomePageTest extends TestCase
         $this->assertSame('412209', $schema['address']['postalCode']);
     }
 
-    public function test_homepage_fleet_showcase_renders_five_circular_vehicle_photos(): void
+    public function test_homepage_hero_uses_the_branded_truck_when_present_and_a_stock_truck_otherwise(): void
     {
-        $vehiclePhotos = [
-            'Tata Ace' => 'tata-ace.jpg',
-            'Tata 407' => 'tata-407-truck.jpg',
-            'Tata 709 / 909' => 'tata-909-truck.jpg',
-            '22 FT Vehicles' => 'indian-container-truck.jpg',
-            'Container Trucks' => 'container-truck-nh17.jpg',
-        ];
+        $brandedHeroExists = collect(['webp', 'jpg', 'jpeg', 'png'])
+            ->contains(fn (string $extension): bool => is_file(public_path('images/atyusha-branded/hero-truck.'.$extension)));
 
-        $response = $this->get('/')
-            ->assertOk()
-            ->assertSee('<span class="heading-accent">to the cargo</span>', false)
-            ->assertSee('From the Tata Ace for local drops to 22 FT vehicles and container trucks for long-haul loads, we place trucks sized to your consignment, route and timeline.')
-            ->assertSee('data-fleet-orbit', false)
-            ->assertDontSee('fleet-capacity-showcase', false)
-            ->assertDontSee('fleet-showcase-image', false);
+        $response = $this->get('/')->assertOk()->assertSee('class="hero-cine__img"', false);
 
-        foreach ($vehiclePhotos as $vehicleName => $photo) {
-            $this->assertFileExists(public_path('images/fleet/'.$photo));
-            $response->assertSee($vehicleName)
-                ->assertSee('src="'.asset('images/fleet/'.$photo).'"', false);
+        if ($brandedHeroExists) {
+            $response->assertSee('images/atyusha-branded/hero-truck.', false);
+        } else {
+            $response->assertSee('src="'.asset('images/photos/highway-freight.webp').'"', false);
         }
-
-        $this->assertSame(5, substr_count($response->getContent(), 'class="fleet-orbit__item"'));
     }
 }

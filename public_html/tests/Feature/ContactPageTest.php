@@ -13,10 +13,9 @@ class ContactPageTest extends TestCase
 
     public function test_contact_page_shows_supplied_details_form_options_and_footer(): void
     {
-        $this->get('/contact')
+        $this->get('/')
             ->assertOk()
-            ->assertViewIs('pages.contact')
-            ->assertSee('Let’s get your cargo moving.')
+            ->assertSeeText('Let’s get your cargo moving.')
             ->assertSee('Share your requirements and our team will get back to you.')
             ->assertSee('Talk logistics with our team.')
             ->assertSee('+91 985032058')
@@ -37,9 +36,22 @@ class ContactPageTest extends TestCase
             ->assertSee('Please do not submit sensitive or confidential information in this form.')
             ->assertSee('Submit Request')
             ->assertSee('↗')
-            ->assertSee('Complete Logistics Solutions. Reliable movement, responsible service, and logistics built around your business.')
-            ->assertSee('Fleet &amp; Capacity', false)
-            ->assertSeeInOrder(['Designed by Ventar Solutions', '© 2026 ATYUSHA LOGISTICS LLP. All rights reserved.']);
+            ->assertSee('action="'.route('contact.submit').'"', false);
+    }
+
+    public function test_service_from_query_string_is_preselected_in_the_quotation_form(): void
+    {
+        $this->get(route('home', ['service' => 'Reverse Logistics']))
+            ->assertOk()
+            ->assertSee('<option value="Reverse Logistics" selected>', false)
+            ->assertDontSee('<option value="" selected>', false);
+    }
+
+    public function test_unknown_service_in_query_string_leaves_the_placeholder_selected(): void
+    {
+        $this->get(route('home', ['service' => 'Air Freight']))
+            ->assertOk()
+            ->assertSee('<option value="" selected>', false);
     }
 
     public function test_homepage_quote_buttons_navigate_to_contact(): void
@@ -48,32 +60,32 @@ class ContactPageTest extends TestCase
 
         $response->assertOk();
         $this->assertSame(
-            2,
-            substr_count($response->getContent(), 'href="'.route('contact').'">Request a Freight Quote</a>')
+            1,
+            substr_count($response->getContent(), 'href="#contact">Request a Freight Quote</a>')
         );
     }
 
     public function test_quote_submission_validates_name_phone_email_and_service(): void
     {
-        $this->from(route('contact'))
+        $this->from(route('home'))
             ->post(route('contact.submit'), [
                 'name' => '',
                 'phone' => 'not a phone',
                 'email' => 'not-an-email',
                 'service' => 'Unlisted service',
             ])
-            ->assertRedirect(route('contact'))
+            ->assertRedirect(route('home'))
             ->assertSessionHasErrors(['name', 'phone', 'email', 'service']);
     }
 
     public function test_quote_submission_rejects_non_indian_mobile_numbers(): void
     {
-        $this->from(route('contact'))
+        $this->from(route('home'))
             ->post(route('contact.submit'), [
                 'name' => 'Atyusha Customer',
                 'phone' => '5123456789',
             ])
-            ->assertRedirect(route('contact'))
+            ->assertRedirect(route('home'))
             ->assertSessionHasErrors(['phone']);
     }
 
@@ -91,7 +103,7 @@ class ContactPageTest extends TestCase
             'details' => 'Origin, destination, cargo, timeline, etc.',
             'website' => 'https://example.com',
         ])
-            ->assertRedirect(route('contact'))
+            ->assertRedirect(route('home').'#contact')
             ->assertSessionHas('success', 'Thank you for contacting Atyusha Logistics. Your enquiry has been submitted successfully. Our team will get back to you soon.');
 
         Mail::assertSent(QuotationRequestMail::class, fn (QuotationRequestMail $mail): bool => $mail->hasTo('AtyushaLogistics2@gmail.com'));
@@ -116,7 +128,7 @@ class ContactPageTest extends TestCase
             'name' => 'Atyusha Customer',
             'phone' => '+91 9850320058',
         ])
-            ->assertRedirect(route('contact'))
+            ->assertRedirect(route('home').'#contact')
             ->assertSessionMissing('error')
             ->assertSessionHas('success', 'Thank you for contacting Atyusha Logistics. Your enquiry has been submitted successfully. Our team will get back to you soon.')
             ->assertSessionHas('warning');
@@ -126,5 +138,24 @@ class ContactPageTest extends TestCase
             'name' => 'Atyusha Customer',
             'phone' => '+91 9850320058',
         ]);
+    }
+
+    public function test_quotation_form_has_no_website_field(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('id="contact-website"', false)
+            ->assertSee('id="contact-details"', false);
+    }
+
+    public function test_floating_whatsapp_button_opens_a_direct_chat_on_every_page(): void
+    {
+        $chatUrl = 'https://wa.me/91985032058?text=Hello%20Atyusha%20Logistics%2C%20I%20would%20like%20to%20enquire%20about%20a%20transport%20requirement.';
+
+        $content = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($content, 'class="whatsapp-float"'));
+        $this->assertSame(2, substr_count($content, 'href="'.$chatUrl.'"'));
+        $this->assertStringNotContainsString('wa.me/919043231050', $content);
     }
 }
