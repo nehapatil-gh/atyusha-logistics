@@ -29,7 +29,7 @@ return [
     ],
 
     'whatsapp' => [
-        'number' => env('WHATSAPP_NUMBER', '91985032058'),
+        'number' => env('WHATSAPP_NUMBER', '919043231050'),
         'message' => 'Hello Atyusha Logistics, I would like to enquire about a transport requirement.',
     ],
 

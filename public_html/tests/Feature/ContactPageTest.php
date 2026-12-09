@@ -150,12 +150,12 @@ class ContactPageTest extends TestCase
 
     public function test_floating_whatsapp_button_opens_a_direct_chat_on_every_page(): void
     {
-        $chatUrl = 'https://wa.me/91985032058?text=Hello%20Atyusha%20Logistics%2C%20I%20would%20like%20to%20enquire%20about%20a%20transport%20requirement.';
+        $chatUrl = 'https://wa.me/919043231050?text=Hello%20Atyusha%20Logistics%2C%20I%20would%20like%20to%20enquire%20about%20a%20transport%20requirement.';
 
         $content = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($content, 'class="whatsapp-float"'));
         $this->assertSame(2, substr_count($content, 'href="'.$chatUrl.'"'));
-        $this->assertStringNotContainsString('wa.me/919043231050', $content);
+        $this->assertStringNotContainsString('wa.me/91985032058', $content);
     }
 }

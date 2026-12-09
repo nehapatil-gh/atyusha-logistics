@@ -758,6 +758,58 @@ document.querySelectorAll('[data-scrollspy]').forEach((navigation) => {
     });
 });
 
+const homeSectionIds = new Set(Array.from(document.querySelectorAll('.home-page > [id]'), (section) => section.id));
+
+if (homeSectionIds.size > 0) {
+    const currentSectionHash = () => decodeURIComponent(window.location.hash.slice(1));
+
+    const clearSectionHash = () => {
+        if (homeSectionIds.has(currentSectionHash())) {
+            window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+        }
+    };
+
+    if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+    }
+
+    if (document.readyState === 'complete') {
+        clearSectionHash();
+    } else {
+        window.addEventListener('load', clearSectionHash, { once: true });
+    }
+
+    document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        const link = event.target instanceof Element ? event.target.closest('a[href*="#"]') : null;
+
+        if (!(link instanceof HTMLAnchorElement)) {
+            return;
+        }
+
+        const url = new URL(link.href, window.location.href);
+        const sectionId = decodeURIComponent(url.hash.slice(1));
+        const section = homeSectionIds.has(sectionId) ? document.getElementById(sectionId) : null;
+
+        if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !section) {
+            return;
+        }
+
+        event.preventDefault();
+        section.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        clearSectionHash();
+
+        if (!section.hasAttribute('tabindex')) {
+            section.setAttribute('tabindex', '-1');
+        }
+
+        section.focus({ preventScroll: true });
+    });
+}
+
 document.querySelectorAll('[data-select-service]').forEach((link) => {
     link.addEventListener('click', () => {
         const serviceSelect = document.getElementById('contact-service');
