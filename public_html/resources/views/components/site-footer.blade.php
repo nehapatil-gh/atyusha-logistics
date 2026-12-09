@@ -1,6 +1,6 @@
 @props(['variant' => 'default'])
 
-<footer class="site-footer {{ in_array($variant, ['contact', 'services', 'fleet', 'clients'], true) ? 'site-footer--contact' : '' }}">
+<footer class="site-footer {{ in_array($variant, ['contact', 'services', 'fleet', 'clients'], true) ? 'site-footer--contact' : 'site-footer--standard' }}">
     <div class="container">
         @if (in_array($variant, ['contact', 'services', 'fleet', 'clients'], true))
             <div class="site-footer__main">
@@ -51,6 +51,7 @@
             </div>
 
             <div class="site-footer__bottom">
+                <p class="site-footer__credit">Designed by Ventar Solutions</p>
                 <p>© 2026 {{ in_array($variant, ['services', 'fleet', 'clients'], true) ? 'Atyusha Logistics LLP' : 'ATYUSHA LOGISTICS LLP' }}. All rights reserved.</p>
             </div>
         @else
@@ -137,38 +138,10 @@
                     </li>
                 </ul>
             </div>
-
-            <div class="site-footer__newsletter-column">
-                <h2 class="site-footer__label">Subscribe to our newsletter</h2>
-                <form class="newsletter-form" action="{{ route('newsletter.subscribe') }}" method="POST" data-submit-once>
-                    @csrf
-                    <label for="newsletter-email">Email *</label>
-                    <div class="newsletter-form__controls">
-                        <div class="newsletter-form__input-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6" /><path d="m5 7 7 5.5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                            <input id="newsletter-email" name="email" type="email" placeholder="you@company.com" aria-label="Email *" aria-describedby="newsletter-email-feedback" autocomplete="email" value="{{ old('email') }}" data-live-validate required @error('email', 'newsletter') aria-invalid="true" @enderror>
-                        </div>
-                        <button type="submit" data-loading-label="Subscribing...">
-                            <span data-submit-label>Subscribe</span>
-                            <span class="submit-arrow" aria-hidden="true">↗</span>
-                            <span class="submit-spinner" aria-hidden="true"></span>
-                        </button>
-                    </div>
-                    <p class="newsletter-form__feedback" id="newsletter-email-feedback" data-field-feedback aria-live="polite"></p>
-                    @error('email', 'newsletter')
-                        <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ $message }}</p>
-                    @enderror
-                    @if (session('newsletter_error'))
-                        <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ session('newsletter_error') }}</p>
-                    @endif
-                    @if (session('newsletter_success'))
-                        <p class="newsletter-form__message newsletter-form__message--success" role="status">{{ session('newsletter_success') }}</p>
-                    @endif
-                </form>
-            </div>
         </div>
 
         <div class="site-footer__bottom">
+            <p class="site-footer__credit">Designed by Ventar Solutions</p>
             <p>&copy; 2026</p>
             <p>ATYUSHA LOGISTICS LLP</p>
             <p>All rights reserved.</p>

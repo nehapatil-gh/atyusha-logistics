@@ -38,13 +38,6 @@ const motionHeadingElements = [...sectionHeadings, ...minorHeadings];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const gradientHeadingIds = new Set([
-    'services-title',
-    'fleet-title',
-    'growth-title',
-    'clients-title',
-    'quote-title',
-    'about-history-title',
-    'about-principles-title',
     'service-principles-title',
     'fleet-load-title',
     'clients-page-cta-title',
@@ -52,8 +45,6 @@ const gradientHeadingIds = new Set([
 ]);
 
 const heroAccentWords = {
-    'hero-title': ['precision'],
-    'about-hero-title': ['2015'],
     'services-page-title': ['movement'],
     'fleet-page-title': ['matters'],
     'clients-page-title': ['service'],
@@ -98,10 +89,6 @@ const wrapHeroWords = (heading) => {
                 word.classList.add('hero-word--accent');
             }
 
-            if (heading.id === 'hero-title' && normalizedWord === 'precision') {
-                word.classList.add('hero-word--line-start');
-            }
-
             fragment.append(word);
             wordIndex += 1;
         });
@@ -127,6 +114,117 @@ sectionHeadings.forEach((heading, index) => {
 minorHeadings.forEach((heading, index) => {
     heading.classList.add('heading-motion', 'heading-motion--minor');
     heading.style.setProperty('--heading-delay', `${(index % 3) * 75}ms`);
+});
+
+revealElements.forEach((element) => {
+    const revealSiblings = Array.from(element.parentElement?.children ?? []).filter((sibling) => sibling.hasAttribute('data-reveal'));
+    const siblingIndex = revealSiblings.indexOf(element);
+
+    if (siblingIndex > 0) {
+        element.style.setProperty('--reveal-delay', `${Math.min(siblingIndex, 5) * 90}ms`);
+    }
+});
+
+/**
+ * Slowly advances a horizontally scrollable row of duplicated items, looping
+ * seamlessly and pausing while the visitor hovers, focuses or swipes it.
+ */
+function startAutoScroll(scroller, track) {
+    const originalItemCount = track.children.length / 2;
+    const pixelsPerSecond = prefersReducedMotion ? 22 : 38;
+    let position = scroller.scrollLeft;
+    let previousTime = null;
+    let isPaused = false;
+    let isOnScreen = true;
+    let resumeTimer;
+
+    const getLoopWidth = () => track.children[originalItemCount].offsetLeft - track.children[0].offsetLeft;
+
+    const pause = () => {
+        isPaused = true;
+        window.clearTimeout(resumeTimer);
+    };
+
+    const resume = (delay = 0) => {
+        window.clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(() => {
+            position = scroller.scrollLeft;
+            isPaused = false;
+        }, delay);
+    };
+
+    const advance = (time) => {
+        if (previousTime !== null && !isPaused && isOnScreen && !document.hidden) {
+            const loopWidth = getLoopWidth();
+
+            position += (pixelsPerSecond * Math.min(time - previousTime, 100)) / 1000;
+
+            if (position >= loopWidth) {
+                position -= loopWidth;
+            }
+
+            scroller.scrollLeft = position;
+        }
+
+        previousTime = time;
+        window.requestAnimationFrame(advance);
+    };
+
+    scroller.addEventListener('scroll', () => {
+        if (!isPaused) {
+            return;
+        }
+
+        const loopWidth = getLoopWidth();
+
+        if (scroller.scrollLeft >= loopWidth) {
+            scroller.scrollLeft -= loopWidth;
+        } else if (scroller.scrollLeft <= 0) {
+            scroller.scrollLeft += loopWidth;
+        }
+    }, { passive: true });
+
+    scroller.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+            pause();
+        }
+    });
+
+    scroller.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse') {
+            resume();
+        }
+    });
+
+    scroller.addEventListener('touchstart', pause, { passive: true });
+    scroller.addEventListener('touchend', () => resume(2500), { passive: true });
+    scroller.addEventListener('focusin', pause);
+    scroller.addEventListener('focusout', () => resume());
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            isOnScreen = entries.some((entry) => entry.isIntersecting);
+        }).observe(scroller);
+    }
+
+    window.requestAnimationFrame(advance);
+}
+
+document.querySelectorAll('[data-marquee-track]').forEach((track) => {
+    Array.from(track.children).forEach((item) => {
+        const clone = item.cloneNode(true);
+
+        clone.setAttribute('aria-hidden', 'true');
+        clone.removeAttribute('data-reveal');
+        clone.querySelectorAll('a, button').forEach((control) => {
+            control.setAttribute('tabindex', '-1');
+        });
+        track.append(clone);
+    });
+
+    if (track.parentElement instanceof HTMLElement) {
+        startAutoScroll(track.parentElement, track);
+    }
 });
 
 const setCounterValue = (element, value) => {
@@ -212,6 +310,75 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     counterElements.forEach((element) => {
         observer.observe(element);
     });
+}
+
+const fleetOrbit = document.querySelector('[data-fleet-orbit]');
+
+if (fleetOrbit instanceof HTMLElement && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const fleetOrbitObserver = new IntersectionObserver(([entry]) => {
+        fleetOrbit.classList.toggle('is-paused', !entry.isIntersecting);
+    }, { rootMargin: '80px 0px' });
+
+    fleetOrbitObserver.observe(fleetOrbit);
+}
+
+const parallaxElements = Array.from(document.querySelectorAll('[data-parallax]'));
+const scrollProgress = document.querySelector('[data-scroll-progress]');
+
+if (!prefersReducedMotion && (parallaxElements.length > 0 || scrollProgress instanceof HTMLElement)) {
+    let isScrollFrameQueued = false;
+
+    const updateScrollEffects = () => {
+        const viewportHeight = window.innerHeight;
+
+        parallaxElements.forEach((element) => {
+            const bounds = element.parentElement?.getBoundingClientRect();
+
+            if (!bounds || bounds.bottom < 0 || bounds.top > viewportHeight) {
+                return;
+            }
+
+            const speed = Number(element.getAttribute('data-parallax')) || 0;
+            const distanceFromCentre = bounds.top + (bounds.height / 2) - (viewportHeight / 2);
+
+            element.style.setProperty('--parallax-y', `${(distanceFromCentre * -speed).toFixed(1)}px`);
+        });
+
+        if (scrollProgress instanceof HTMLElement) {
+            const scrollableHeight = document.documentElement.scrollHeight - viewportHeight;
+            const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+
+            scrollProgress.style.setProperty('--scroll-progress', progress.toFixed(4));
+        }
+
+        isScrollFrameQueued = false;
+    };
+
+    const queueScrollEffects = () => {
+        if (!isScrollFrameQueued) {
+            isScrollFrameQueued = true;
+            window.requestAnimationFrame(updateScrollEffects);
+        }
+    };
+
+    window.addEventListener('scroll', queueScrollEffects, { passive: true });
+    window.addEventListener('resize', queueScrollEffects);
+    updateScrollEffects();
+}
+
+if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', (event) => {
+        const card = event.target instanceof Element ? event.target.closest('.home-page .service-card, .home-page .growth-card') : null;
+
+        if (!(card instanceof HTMLElement)) {
+            return;
+        }
+
+        const bounds = card.getBoundingClientRect();
+
+        card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+        card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+    }, { passive: true });
 }
 
 document.querySelectorAll('[data-submit-once]').forEach((form) => {

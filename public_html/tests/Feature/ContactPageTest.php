@@ -39,7 +39,7 @@ class ContactPageTest extends TestCase
             ->assertSee('↗')
             ->assertSee('Complete Logistics Solutions. Reliable movement, responsible service, and logistics built around your business.')
             ->assertSee('Fleet &amp; Capacity', false)
-            ->assertSee('© 2026 ATYUSHA LOGISTICS LLP. All rights reserved.');
+            ->assertSeeInOrder(['Designed by Ventar Solutions', '© 2026 ATYUSHA LOGISTICS LLP. All rights reserved.']);
     }
 
     public function test_homepage_quote_buttons_navigate_to_contact(): void
@@ -49,7 +49,7 @@ class ContactPageTest extends TestCase
         $response->assertOk();
         $this->assertSame(
             2,
-            substr_count($response->getContent(), 'href="'.route('contact').'">Request a Quote</a>')
+            substr_count($response->getContent(), 'href="'.route('contact').'">Request a Freight Quote</a>')
         );
     }
 

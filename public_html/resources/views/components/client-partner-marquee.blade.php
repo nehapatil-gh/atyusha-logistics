@@ -2,32 +2,34 @@
 
 @php
     $partners = [
-        ['name' => 'Britannia Industries Ltd.', 'logo' => 'britannia.png'],
-        ['name' => 'ITC Ltd.', 'logo' => 'itc.webp'],
-        ['name' => 'Whirlpool of India', 'logo' => 'whirlpool.svg'],
-        ['name' => 'LG Electronics', 'logo' => 'lg.svg'],
-        ['name' => 'Minds Corp. Ltd.', 'logo' => null],
-        ['name' => 'Atharva Metal Pvt. Ltd.', 'logo' => null],
+        ['name' => 'Britannia Industries Ltd.', 'logo' => 'britannia.png', 'width' => 1000, 'height' => 333],
+        ['name' => 'ITC Ltd.', 'logo' => 'itc.webp', 'width' => 97, 'height' => 110],
+        ['name' => 'Whirlpool of India', 'logo' => 'whirlpool.svg', 'width' => 1680, 'height' => 560],
+        ['name' => 'LG Electronics', 'logo' => 'lg.svg', 'width' => 225, 'height' => 99],
+        ['name' => 'Minds Corp. Ltd.', 'logo' => null, 'width' => null, 'height' => null],
+        ['name' => 'Atharva Metal Pvt. Ltd.', 'logo' => null, 'width' => null, 'height' => null],
     ];
 @endphp
 
-<div class="client-partner-marquee{{ $variant === 'homepage' ? ' client-partner-marquee--homepage' : '' }}{{ $direction === 'right-to-left' ? ' client-partner-marquee--right-to-left' : '' }}" role="region" aria-label="Our Trusted Partners">
+<div class="client-partner-marquee{{ $variant === 'homepage' ? ' client-partner-marquee--homepage' : '' }}{{ $direction === 'right-to-left' ? ' client-partner-marquee--right-to-left' : '' }}" role="region" aria-label="Our Trusted Partners"@if ($variant === 'homepage') data-reveal @endif>
     <div class="client-partner-marquee__viewport">
         <div class="client-partner-marquee__track">
-            @foreach ([false, true] as $isDuplicate)
+            @foreach ($variant === 'homepage' ? [false, true, true, true] : [false, true] as $isDuplicate)
                 <ul class="client-partner-marquee__group" @if ($isDuplicate) aria-hidden="true" @else aria-label="Partner logos" @endif>
                     @foreach ($partners as $partner)
                         <li class="client-partner-marquee__item">
                             @if ($partner['logo'])
                                 <img
-                                    class="client-partner-marquee__logo"
+                                    class="client-partner-marquee__logo{{ $partner['width'] / $partner['height'] < 1.2 ? ' client-partner-marquee__logo--square' : '' }}"
                                     src="{{ asset('images/clients/' . $partner['logo']) }}"
-                                    alt="{{ $partner['name'] }}"
+                                    alt="{{ $isDuplicate ? '' : $partner['name'] }}"
+                                    width="{{ $partner['width'] }}"
+                                    height="{{ $partner['height'] }}"
                                     loading="eager"
                                     decoding="async"
                                 >
                             @else
-                                <span class="client-partner-marquee__name" aria-label="{{ $partner['name'] }}">{{ $partner['name'] }}</span>
+                                <span class="client-partner-marquee__name">{{ $partner['name'] }}</span>
                             @endif
                         </li>
                     @endforeach

@@ -13,14 +13,22 @@ class AboutUsPageTest extends TestCase
         $response->assertOk()
             ->assertViewIs('pages.about')
             ->assertSee('ABOUT ATYUSHA LOGISTICS')
-            ->assertSee('Structured road freight, operating since 2015')
-            ->assertSee('ATYUSHA LOGISTICS LLP coordinates industrial and commercial road freight for manufacturing, FMCG, industrial, and corporate clients across India.')
-            ->assertSee('OUR HISTORY')
-            ->assertSee('Built on dependable industrial cargo coordination')
-            ->assertSee('ATYUSHA LOGISTICS LLP began in 2015 with a focus on reliable movement of industrial cargo. Over time the company expanded its transport lines across primary, secondary, and distribution freight for multi-sector clients.')
-            ->assertSee('Today the operation spans full truck load and part truck load movements, last-mile delivery, and reverse logistics, supported by a fleet ranging from Tata Ace vehicles to container trucks.')
+            ->assertSee('Structured road freight. <span class="hero__accent">Built on trust since 2015.</span>', false)
+            ->assertSee('ATYUSHA LOGISTICS LLP is a logistics company in Pune coordinating industrial and commercial road freight')
+            ->assertSee('OUR STORY')
+            ->assertSeeText('Built on dependable freight coordination')
+            ->assertSee('Since 2015, ATYUSHA LOGISTICS LLP has supported industrial and commercial businesses with reliable road freight coordination. From vehicle placement and dispatch planning to delivery coordination, we help businesses move cargo with confidence.')
+            ->assertSee('images/fleet/indian-container-truck.jpg', false)
+            ->assertDontSee('images/fleet/indian-cargo-truck.jpg', false)
+            ->assertSeeInOrder([
+                '<dt><span data-counter="4000" data-suffix="+">4000+</span></dt>',
+                'Vehicle placements since 2015',
+                '<span data-counter="30" data-suffix="+">30+</span>',
+                '<span data-counter="5">5</span>',
+            ], false)
+            ->assertDontSee('about-history__badge', false)
             ->assertSee('OPERATING PRINCIPLES')
-            ->assertSee('How we run the operation')
+            ->assertSeeText('How we run the operation')
             ->assertSee('Our approach to governance, safety, and compliance shapes every movement we coordinate.')
             ->assertSee('Corporate governance')
             ->assertSee('Clear account coordination, documented dispatch processes, and accountable management for every corporate freight engagement.')
@@ -43,16 +51,12 @@ class AboutUsPageTest extends TestCase
             ->assertSee('AtyushaLogistics2@gmail.com')
             ->assertSee('+91 985032058')
             ->assertSee('Socials')
-            ->assertSee('Facebook')
+            ->assertDontSee('Facebook')
             ->assertSee('Instagram')
-            ->assertSee('TikTok')
+            ->assertDontSee('TikTok')
             ->assertSee('WhatsApp')
-            ->assertSee('Subscribe to our newsletter')
-            ->assertSee('Email *')
-            ->assertSee('Subscribe')
-            ->assertSee('&copy; 2026', false)
-            ->assertSee('ATYUSHA LOGISTICS LLP')
-            ->assertSee('All rights reserved.');
+            ->assertDontSee('Subscribe to our newsletter')
+            ->assertSeeInOrder(['Designed by Ventar Solutions', '&copy; 2026', 'ATYUSHA LOGISTICS LLP', 'All rights reserved.'], false);
     }
 
     public function test_home_navigation_remains_active_on_the_homepage(): void

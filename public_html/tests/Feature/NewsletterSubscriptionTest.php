@@ -9,16 +9,13 @@ class NewsletterSubscriptionTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_footer_has_a_csrf_protected_required_email_submission_form(): void
+    public function test_footer_no_longer_renders_the_newsletter_form(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('action="'.route('newsletter.subscribe').'"', false)
-            ->assertSee('name="_token"', false)
-            ->assertSee('id="newsletter-email"', false)
-            ->assertSee('type="email"', false)
-            ->assertSee('required', false)
-            ->assertSee('<span data-submit-label>Subscribe</span>', false);
+            ->assertDontSee('action="'.route('newsletter.subscribe').'"', false)
+            ->assertDontSee('id="newsletter-email"', false)
+            ->assertDontSee('Subscribe to our newsletter');
     }
 
     public function test_valid_email_is_saved_and_success_is_reported(): void

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Services | ATYUSHA LOGISTICS LLP')
-@section('meta_description', 'Transportation and distribution solutions tailored to shipment size and operational needs.')
+@section('title', 'Road Freight & Logistics Services | ATYUSHA LOGISTICS LLP')
+@section('meta_description', 'FTL and PTL transportation across India, primary and secondary distribution, last mile delivery and reverse logistics services from ATYUSHA LOGISTICS LLP, Pune.')
 
 @section('content')
     <section class="services-page-hero" aria-labelledby="services-page-title">
@@ -14,8 +14,10 @@
 
     <section class="services-page-section section" aria-labelledby="services-page-list-title">
         <div class="container">
-            <div class="services-page-section__heading">
-                <h2 id="services-page-list-title">OUR SERVICES</h2>
+            <div class="services-page-section__heading" data-reveal>
+                <p class="eyebrow">OUR SERVICES</p>
+                <h2 id="services-page-list-title">Industrial and commercial road freight, <span class="heading-accent">planned around your load</span></h2>
+                <p class="services-page-section__intro">From full truck load transportation across India to last mile delivery and reverse logistics, we coordinate every movement from Pune with the right vehicle, clear communication and dependable dispatch.</p>
             </div>
 
             <div class="services-page__grid">
@@ -23,7 +25,13 @@
                     <x-service-card
                         :number="$service['number']"
                         :title="$service['title']"
-                        :description="$serviceDescription"
+                        :type="$service['type']"
+                        :description="$service['description']"
+                        :image="$service['image']"
+                        :alt="$service['alt']"
+                        :width="$service['width']"
+                        :height="$service['height']"
+                        :position="$service['position']"
                     />
                 @endforeach
             </div>
