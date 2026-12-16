@@ -5,6 +5,25 @@
                 <a class="site-footer__brand-link" href="{{ route('home') }}#home" aria-label="ATYUSHA LOGISTICS LLP home">
                     <x-brand-logo tone="light" class="site-footer__logo" />
                 </a>
+                <ul class="site-footer__socials" aria-label="Social media">
+                    <li>
+                        <a href="https://www.instagram.com/vakratundtransport2791?avpt=MTVtMDFlOWY0am5iaw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.7" />
+                                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.7" />
+                                <circle cx="17.5" cy="6.8" r="1" fill="currentColor" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/919850352058" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                                <path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c.7 1.3 1.7 2.2 3 2.8l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.3.6-.1.6-.6 1.1-1.2 1.3-.7.2-1.6 0-2.6-.4-1.5-.7-3-2-4-3.5-.7-1.1-1-2-.7-2.8.2-.4.5-.7.9-.9Z" fill="currentColor" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
             </div>
 
             <div class="site-footer__menu-column">
@@ -32,58 +51,37 @@
                         </svg>
                         <span>Office No. 39, Mahaganapati Vyapar Sankul, Ranjangaon Ganpati, Pune, Maharashtra – 412209, India</span>
                     </div>
-                    <a href="tel:+91985032058">
+                    <a href="tel:+919850352058">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M7.2 3.8 4.5 5.2c-.8.4-1.1 1.4-.8 2.2 2.1 5.6 6.5 10 12.1 12.1.8.3 1.8 0 2.2-.8l1.4-2.7-4.1-2-1.6 2c-2.6-1.2-4.7-3.3-5.9-5.9l2-1.6-2-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        <span>+91 985032058</span>
+                        <span>+91 98503 52058</span>
                     </a>
-                    <a href="tel:+91712392332">
+                    <a href="tel:+919172389232">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M7.2 3.8 4.5 5.2c-.8.4-1.1 1.4-.8 2.2 2.1 5.6 6.5 10 12.1 12.1.8.3 1.8 0 2.2-.8l1.4-2.7-4.1-2-1.6 2c-2.6-1.2-4.7-3.3-5.9-5.9l2-1.6-2-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        <span>+91 712392332</span>
+                        <span>+91 91723 89232</span>
                     </a>
-                    <a href="tel:+91970247847">
+                    <a href="tel:+919702474847">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M7.2 3.8 4.5 5.2c-.8.4-1.1 1.4-.8 2.2 2.1 5.6 6.5 10 12.1 12.1.8.3 1.8 0 2.2-.8l1.4-2.7-4.1-2-1.6 2c-2.6-1.2-4.7-3.3-5.9-5.9l2-1.6-2-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        <span>+91 970247847</span>
+                        <span>+91 97024 74847</span>
                     </a>
-                    <a href="mailto:AtyushaLogistics2@gmail.com">
+                    <a href="mailto:atyushalogistics@gmail.com">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        <span>AtyushaLogistics2@gmail.com</span>
+                        <span>atyushalogistics@gmail.com</span>
                     </a>
                 </div>
-            </div>
-
-            <div class="site-footer__socials-column">
-                <h2 class="site-footer__label">Socials</h2>
-                <ul class="site-footer__socials">
-                    <li>
-                        <a href="https://www.instagram.com/vakratundtransport2791?avpt=MTVtMDFlOWY0am5iaw==" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.7" />
-                                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.7" />
-                                <circle cx="17.5" cy="6.8" r="1" fill="currentColor" />
-                            </svg>
-                            <span>Instagram</span>
-                        </a>
-                    </li>
-                    <li>
-                        <x-whatsapp-link variant="footer" />
-                    </li>
-                </ul>
             </div>
         </div>
 
         <div class="site-footer__bottom">
-            <p class="site-footer__credit">Designed and Developed by Ventar Solutions</p>
-            <p>&copy; 2026</p>
-            <p>ATYUSHA LOGISTICS LLP</p>
-            <p>All rights reserved.</p>
+            <p class="site-footer__copyright">&copy; 2026 <strong class="site-footer__company">ATYUSHA LOGISTICS LLP</strong>. All rights reserved.</p>
+            <p class="site-footer__credit">Designed and Developed by <span class="site-footer__credit-name">Ventar Solutions</span></p>
         </div>
     </div>
 </footer>

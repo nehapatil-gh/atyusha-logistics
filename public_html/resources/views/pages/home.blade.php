@@ -4,17 +4,8 @@
 @section('meta_description', 'Pune logistics and transport company since 2015. FTL, PTL, industrial and commercial road freight services across Maharashtra and India. Request a quote.')
 
 @php
-    $brandedHero = collect(['webp', 'jpg', 'jpeg', 'png'])
-        ->map(fn (string $extension): string => 'images/atyusha-branded/hero-truck.'.$extension)
-        ->first(fn (string $path): bool => is_file(public_path($path)));
-    $heroImage = $brandedHero ?? 'images/photos/highway-freight.webp';
-    $heroMobileImage = $brandedHero
-        ? (is_file(public_path('images/atyusha-branded/hero-truck-960.webp')) ? 'images/atyusha-branded/hero-truck-960.webp' : null)
-        : 'images/photos/highway-freight-960.webp';
-    [$heroWidth, $heroHeight] = getimagesize(public_path($heroImage)) ?: [1920, 1280];
-    $heroAlt = $brandedHero
-        ? 'ATYUSHA LOGISTICS LLP branded freight truck on an Indian highway.'
-        : 'Goods carrier truck on an Indian expressway at golden hour.';
+    $heroVideo = 'videos/hero-truck.mp4';
+    $heroPoster = 'images/atyusha-branded/hero-truck-poster.webp';
 @endphp
 
 @push('structured_data')
@@ -26,10 +17,10 @@
             'name' => 'ATYUSHA LOGISTICS LLP',
             'url' => url('/'),
             'logo' => asset('images/atyusha-logo.jpg'),
-            'image' => asset($heroImage),
+            'image' => asset($heroPoster),
             'description' => 'Road freight and transportation company in Ranjangaon Ganpati, Pune, coordinating full truck load, part truck load, primary and secondary transportation and last-mile delivery for manufacturing, FMCG, industrial and corporate businesses.',
             'foundingDate' => '2015',
-            'email' => 'AtyushaLogistics2@gmail.com',
+            'email' => 'atyushalogistics@gmail.com',
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => 'Office No. 39, Mahaganapati Vyapar Sankul',
@@ -49,32 +40,35 @@
 @endpush
 
 @push('head')
-    <link rel="preload" as="image" href="{{ asset($heroImage) }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset($heroPoster) }}" fetchpriority="high">
 @endpush
 
 @section('content')
     <div class="home-page">
         <div class="scroll-progress" aria-hidden="true" data-scroll-progress></div>
 
-        <section class="hero hero-cine" id="home" aria-labelledby="hero-title">
-            <div class="hero-cine__media">
-                <picture>
-                    @if ($heroMobileImage)
-                        <source media="(max-width: 767.98px)" srcset="{{ asset($heroMobileImage) }}">
-                    @endif
-                    <img
-                        class="hero-cine__img"
-                        data-parallax="0.12"
-                        src="{{ asset($heroImage) }}"
-                        alt="{{ $heroAlt }}"
-                        width="{{ $heroWidth }}"
-                        height="{{ $heroHeight }}"
-                        fetchpriority="high"
-                        decoding="async"
-                    >
-                </picture>
-            </div>
-            <div class="hero-cine__shade" aria-hidden="true"></div>
+        <section class="hero-video" id="home" aria-label="ATYUSHA LOGISTICS LLP fleet" data-hero-video>
+            <video
+                class="hero-video__media"
+                autoplay
+                muted
+                playsinline
+                preload="metadata"
+                poster="{{ asset($heroPoster) }}"
+                aria-label="ATYUSHA LOGISTICS LLP branded trucks lined up at a loading bay"
+            >
+                <source src="{{ asset($heroVideo) }}" type="video/mp4">
+            </video>
+            <div class="hero-video__shade" aria-hidden="true"></div>
+            <a class="hero-video__next" href="#hero-intro" data-hero-video-next>
+                <span class="hero-video__next-label">Discover Atyusha</span>
+                <span class="hero-video__next-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v13m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+            </a>
+        </section>
+
+        <section class="hero hero-cine" id="hero-intro" aria-labelledby="hero-title">
             <div class="hero-cine__glow" aria-hidden="true"></div>
             <div class="hero-cine__grain" aria-hidden="true"></div>
             <span class="hero__beam" aria-hidden="true"></span>
@@ -100,10 +94,6 @@
                     <span><strong>Established 2015</strong><small>Road freight coordination</small></span>
                 </div>
             </div>
-            <a class="hero__scroll" href="#about" aria-label="Scroll to about us">
-                <span>Discover Atyusha</span>
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
         </section>
 
         <section class="operating-scale" id="operating-scale" aria-labelledby="scale-title">

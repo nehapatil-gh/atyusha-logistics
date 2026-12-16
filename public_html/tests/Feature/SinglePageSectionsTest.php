@@ -156,12 +156,14 @@ class SinglePageSectionsTest extends TestCase
         $this->assertSame('/images/icons/icon-512.png', $manifest['icons'][1]['src']);
     }
 
-    public function test_header_and_footer_share_the_vector_brand_logo(): void
+    public function test_header_and_footer_share_the_atyusha_logo_mark(): void
     {
         $content = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($content, 'class="brand-logo brand-logo--dark site-logo"'));
         $this->assertSame(1, substr_count($content, 'class="brand-logo brand-logo--light site-footer__logo"'));
+        $this->assertSame(2, substr_count($content, 'class="brand-logo__mark" src="'.asset('images/icons/atyusha-mark.png').'"'));
+        $this->assertFileExists(public_path('images/icons/atyusha-mark.png'));
         $this->assertSame(2, substr_count($content, '<span class="brand-logo__name">ATYUSHA</span>'));
         $this->assertStringNotContainsString('<img src="'.asset('images/atyusha-logo.jpg').'"', $content);
     }
@@ -200,7 +202,8 @@ class SinglePageSectionsTest extends TestCase
         $content = $this->withHeaders(['X-Forwarded-Proto' => 'https'])->get('/')->assertOk()->getContent();
 
         $this->assertStringContainsString('srcset="https://'.$host.'/images/', $content);
-        $this->assertStringContainsString('https://'.$host.'/images/atyusha-branded/hero-truck-960.webp', $content);
+        $this->assertStringContainsString('poster="https://'.$host.'/images/atyusha-branded/hero-truck-poster.webp"', $content);
+        $this->assertStringContainsString('src="https://'.$host.'/videos/hero-truck.mp4"', $content);
         $this->assertStringNotContainsString('http://'.$host.'/', $content);
 
         $this->withHeaders(['X-Forwarded-Proto' => 'https'])

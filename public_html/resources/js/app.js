@@ -758,6 +758,42 @@ document.querySelectorAll('[data-scrollspy]').forEach((navigation) => {
     });
 });
 
+const heroVideoSection = document.querySelector('[data-hero-video]');
+const heroVideo = heroVideoSection?.querySelector('video');
+
+if (heroVideoSection instanceof HTMLElement && heroVideo instanceof HTMLVideoElement) {
+    const revealHeroVideoNext = () => {
+        heroVideoSection.classList.add('is-ended');
+    };
+
+    heroVideo.addEventListener('ended', revealHeroVideoNext, { once: true });
+    heroVideo.addEventListener('error', revealHeroVideoNext, { once: true });
+    heroVideo.querySelectorAll('source').forEach((source) => {
+        source.addEventListener('error', revealHeroVideoNext, { once: true });
+    });
+
+    if (heroVideo.ended) {
+        revealHeroVideoNext();
+    } else {
+        heroVideo.play()?.catch(revealHeroVideoNext);
+    }
+}
+
+const heroIntro = document.getElementById('hero-intro');
+
+if (heroIntro && 'IntersectionObserver' in window) {
+    const heroIntroObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+            heroIntro.classList.add('is-in-view');
+            heroIntroObserver.disconnect();
+        }
+    }, { threshold: 0.2 });
+
+    heroIntroObserver.observe(heroIntro);
+} else {
+    heroIntro?.classList.add('is-in-view');
+}
+
 const homeSectionIds = new Set(Array.from(document.querySelectorAll('.home-page > [id]'), (section) => section.id));
 
 if (homeSectionIds.size > 0) {

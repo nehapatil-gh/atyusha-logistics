@@ -19,9 +19,9 @@
                     <div>
                         <h3 id="contact-phone-heading">Phone</h3>
                         <ul>
-                            <li><a href="tel:+91985032058">+91 985032058</a></li>
-                            <li><a href="tel:+91712392332">+91 712392332</a></li>
-                            <li><a href="tel:+91970247847">+91 970247847</a></li>
+                            <li><a href="tel:+919850352058">+91 98503 52058</a></li>
+                            <li><a href="tel:+919172389232">+91 91723 89232</a></li>
+                            <li><a href="tel:+919702474847">+91 97024 74847</a></li>
                         </ul>
                     </div>
                 </section>
@@ -34,7 +34,7 @@
                     </span>
                     <div>
                         <h3 id="contact-email-heading">Email</h3>
-                        <a href="mailto:AtyushaLogistics2@gmail.com">AtyushaLogistics2@gmail.com</a>
+                        <a href="mailto:atyushalogistics@gmail.com">atyushalogistics@gmail.com</a>
                     </div>
                 </section>
 

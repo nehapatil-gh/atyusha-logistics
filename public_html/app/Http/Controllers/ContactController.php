@@ -53,7 +53,7 @@ class ContactController extends Controller
                     $message->replyTo($validated['email'], $validated['name']);
                 }
 
-                Mail::to('AtyushaLogistics2@gmail.com')->send($message);
+                Mail::to('atyushalogistics@gmail.com')->send($message);
             } catch (TransportExceptionInterface|InvalidArgumentException $exception) {
                 report($exception);
                 $notificationWarning = 'Your enquiry was saved, but we could not send the notification email.';

@@ -18,10 +18,13 @@ class ContactPageTest extends TestCase
             ->assertSeeText('Let’s get your cargo moving.')
             ->assertSee('Share your requirements and our team will get back to you.')
             ->assertSee('Talk logistics with our team.')
-            ->assertSee('+91 985032058')
-            ->assertSee('+91 712392332')
-            ->assertSee('+91 970247847')
-            ->assertSee('href="mailto:AtyushaLogistics2@gmail.com"', false)
+            ->assertSee('<a href="tel:+919850352058">+91 98503 52058</a>', false)
+            ->assertSee('<a href="tel:+919172389232">+91 91723 89232</a>', false)
+            ->assertSee('<a href="tel:+919702474847">+91 97024 74847</a>', false)
+            ->assertDontSee('985032058')
+            ->assertDontSee('712392332')
+            ->assertDontSee('970247847')
+            ->assertSee('href="mailto:atyushalogistics@gmail.com"', false)
             ->assertSee('Office No. 39, Mahaganapati Vyapar Sankul, Ranjangaon Ganpati, Pune, Maharashtra – 412209, India')
             ->assertSee('href="https://www.instagram.com/vakratundtransport2791/"', false)
             ->assertSee('Request a quotation')
@@ -106,7 +109,7 @@ class ContactPageTest extends TestCase
             ->assertRedirect(route('home').'#contact')
             ->assertSessionHas('success', 'Thank you for contacting Atyusha Logistics. Your enquiry has been submitted successfully. Our team will get back to you soon.');
 
-        Mail::assertSent(QuotationRequestMail::class, fn (QuotationRequestMail $mail): bool => $mail->hasTo('AtyushaLogistics2@gmail.com'));
+        Mail::assertSent(QuotationRequestMail::class, fn (QuotationRequestMail $mail): bool => $mail->hasTo('atyushalogistics@gmail.com'));
         $this->assertDatabaseHas('contact_enquiries', [
             'name' => 'Atyusha Customer',
             'email' => 'customer@example.com',
@@ -150,12 +153,35 @@ class ContactPageTest extends TestCase
 
     public function test_floating_whatsapp_button_opens_a_direct_chat_on_every_page(): void
     {
-        $chatUrl = 'https://wa.me/919043231050?text=Hello%20Atyusha%20Logistics%2C%20I%20would%20like%20to%20enquire%20about%20a%20transport%20requirement.';
+        $chatUrl = 'https://wa.me/919850352058?text=Hello%20Atyusha%20Logistics%2C%20I%20would%20like%20to%20enquire%20about%20a%20transport%20requirement.';
 
         $content = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($content, 'class="whatsapp-float"'));
-        $this->assertSame(2, substr_count($content, 'href="'.$chatUrl.'"'));
+        $this->assertSame(1, substr_count($content, 'href="'.$chatUrl.'"'));
         $this->assertStringNotContainsString('wa.me/91985032058', $content);
+        $this->assertStringNotContainsString('wa.me/919043231050', $content);
+    }
+
+    public function test_footer_shows_icon_only_socials_under_the_logo_and_the_current_phone_numbers(): void
+    {
+        $content = $this->get('/')->assertOk()->getContent();
+        $footer = substr($content, strpos($content, '<footer class="site-footer'));
+        $brandColumn = substr($footer, 0, strpos($footer, 'class="site-footer__menu-column"'));
+
+        $this->assertStringNotContainsString('site-footer__socials-column', $footer);
+        $this->assertStringNotContainsString('>Socials</h2>', $footer);
+        $this->assertStringContainsString('href="https://www.instagram.com/vakratundtransport2791?avpt=MTVtMDFlOWY0am5iaw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"', $brandColumn);
+        $this->assertStringContainsString('href="https://wa.me/919850352058" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"', $brandColumn);
+        $this->assertStringNotContainsString('<span>Instagram</span>', $footer);
+        $this->assertStringNotContainsString('<span>WhatsApp</span>', $footer);
+
+        foreach (['+919850352058' => '+91 98503 52058', '+919172389232' => '+91 91723 89232', '+919702474847' => '+91 97024 74847'] as $dialNumber => $displayNumber) {
+            $this->assertStringContainsString('href="tel:'.$dialNumber.'"', $footer);
+            $this->assertStringContainsString('<span>'.$displayNumber.'</span>', $footer);
+        }
+
+        $this->assertSame(3, substr_count($footer, 'href="tel:'));
+        $this->assertStringContainsString('href="mailto:atyushalogistics@gmail.com"', $footer);
     }
 }
