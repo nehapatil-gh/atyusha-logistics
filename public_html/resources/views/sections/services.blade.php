@@ -1,14 +1,14 @@
 @php
-    $services = \App\Http\Controllers\ServicesController::SERVICES;
+    $services = \App\Http\Controllers\ServicesController::services();
 @endphp
 
 <section class="svc-showcase section" id="services" aria-labelledby="services-title">
     <div class="container">
         <div class="svc-rail-head">
             <div class="service-scope__heading" data-reveal>
-                <p class="eyebrow">Freight transportation services</p>
-                <h2 class="section-heading" id="services-title">Road transport services for <span class="heading-accent">every load size</span></h2>
-                <p class="section-intro">From full truck load and part truck load transport to primary, secondary and last-mile movement, we plan industrial and commercial goods transportation around your supply chain.</p>
+                <p class="eyebrow">@content('services.eyebrow')</p>
+                <h2 class="section-heading" id="services-title">@content('services.title') <span class="heading-accent">@content('services.title_accent')</span></h2>
+                <p class="section-intro">@content('services.intro')</p>
             </div>
             <div class="slider-controls">
                 <button class="slider-button" type="button" data-slider-prev aria-controls="services-track" aria-label="Previous service">
@@ -57,7 +57,7 @@
                                     @endforeach
                                 </ul>
                                 <dl class="svc-feature__meta">
-                                    <dt>Typical vehicles</dt>
+                                    <dt>@content('services.vehicles_label')</dt>
                                     <dd>{{ $service['vehicles'] }}</dd>
                                 </dl>
                                 <a class="arrow-link" href="#contact" data-select-service="{{ $service['title'] }}">

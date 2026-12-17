@@ -53,7 +53,7 @@ class SinglePageSectionsTest extends TestCase
         $response = $this->get('/')->assertOk();
         $content = $response->getContent();
 
-        foreach (ServicesController::SERVICES as $service) {
+        foreach (ServicesController::services() as $service) {
             $this->assertFileExists(public_path($service['image']));
             $this->assertFileExists(public_path(str_replace('.webp', '-960.webp', $service['image'])));
 

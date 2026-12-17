@@ -2,25 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SiteContent;
+
 class ServicesController extends Controller
 {
     /**
-     * @var list<array{number: string, slug: string, title: string, type: string, description: string, points: list<string>, vehicles: string, cta: string, image: string, alt: string, width: int, height: int, position: string}>
+     * The photo and layout of each service. Its text is edited in the admin panel.
+     *
+     * @var list<array{number: string, slug: string, image: string, alt: string, width: int, height: int, position: string}>
      */
     public const SERVICES = [
         [
             'number' => '01',
             'slug' => 'full-truck-load',
-            'title' => 'Full Truck Load (FTL)',
-            'type' => 'Dedicated vehicle',
-            'description' => 'Full truck load transportation across India with a dedicated vehicle for your consignment, moving bulk industrial and commercial cargo point to point on a single schedule.',
-            'points' => [
-                'One vehicle dedicated to your consignment',
-                'Point-to-point movement on a single schedule',
-                'Bulk industrial and commercial cargo',
-            ],
-            'vehicles' => '22 FT vehicles, container trucks',
-            'cta' => 'Request an FTL quote',
             'image' => 'images/photos/highway-freight.webp',
             'alt' => 'Freight trucks travelling on an open highway for full truck load transport.',
             'width' => 1920,
@@ -30,16 +24,6 @@ class ServicesController extends Controller
         [
             'number' => '02',
             'slug' => 'part-truck-load',
-            'title' => 'Part Truck Load (PTL)',
-            'type' => 'Shared capacity',
-            'description' => 'Part truck load services for smaller consignments, consolidated with compatible loads on shared routes so your goods move without waiting to fill a full truck.',
-            'points' => [
-                'Pay for the space your consignment needs',
-                'Consolidated with compatible loads on shared routes',
-                'No waiting to fill a full truck',
-            ],
-            'vehicles' => 'Tata 407, Tata 709 / 909',
-            'cta' => 'Request a PTL quote',
             'image' => 'images/photos/loading-dock.webp',
             'alt' => 'Palletised goods being loaded at a warehouse loading dock for shared part truck load movement.',
             'width' => 1920,
@@ -49,16 +33,6 @@ class ServicesController extends Controller
         [
             'number' => '03',
             'slug' => 'primary-transportation',
-            'title' => 'Primary Transportation',
-            'type' => 'Plant to warehouse',
-            'description' => 'Primary freight transportation from manufacturing plants and suppliers to warehouses and depots, planned around your production schedules and route requirements.',
-            'points' => [
-                'Plant and supplier to warehouse or depot',
-                'Planned around production schedules',
-                'Vehicles matched to route and cargo',
-            ],
-            'vehicles' => '22 FT vehicles, container trucks',
-            'cta' => 'Plan primary movement',
             'image' => 'images/photos/container-yard.webp',
             'alt' => 'Container trucks and shipping containers at a freight yard for primary transportation.',
             'width' => 1920,
@@ -68,16 +42,6 @@ class ServicesController extends Controller
         [
             'number' => '04',
             'slug' => 'secondary-distribution',
-            'title' => 'Secondary Distribution',
-            'type' => 'Depot to market',
-            'description' => 'Secondary distribution logistics that move goods from warehouses and depots onward to distributors, dealers and regional markets, coordinated with your team.',
-            'points' => [
-                'Warehouse and depot to distributors and dealers',
-                'Regional market coverage across Maharashtra and India',
-                'Dispatch coordinated with your team',
-            ],
-            'vehicles' => 'Tata 407, Tata 709 / 909',
-            'cta' => 'Plan distribution',
             'image' => 'images/photos/warehouse-racks.webp',
             'alt' => 'Warehouse aisle with high racks of palletised stock ready for secondary distribution.',
             'width' => 1920,
@@ -87,16 +51,6 @@ class ServicesController extends Controller
         [
             'number' => '05',
             'slug' => 'last-mile-delivery',
-            'title' => 'Last-Mile Delivery',
-            'type' => 'Final delivery',
-            'description' => 'Last mile delivery services using light commercial vehicles such as the Tata Ace, taking goods to the business or customer address with POD captured at delivery.',
-            'points' => [
-                'Light commercial vehicles such as the Tata Ace',
-                'Delivery to the business or customer address',
-                'POD captured at delivery',
-            ],
-            'vehicles' => 'Tata Ace',
-            'cta' => 'Request last-mile delivery',
             'image' => 'images/atyusha-branded/atyusha-tata-ace-ev.webp',
             'alt' => 'ATYUSHA LOGISTICS LLP branded Tata Ace EV mini truck on a last-mile delivery run.',
             'width' => 1920,
@@ -106,16 +60,6 @@ class ServicesController extends Controller
         [
             'number' => '06',
             'slug' => 'reverse-logistics',
-            'title' => 'Reverse Logistics',
-            'type' => 'Returns and recovery',
-            'description' => 'Reverse logistics services for returned goods, packaging and materials, collected from the market and moved back to your warehouse or plant.',
-            'points' => [
-                'Returned goods, packaging and materials',
-                'Collected from the market',
-                'Moved back to your warehouse or plant',
-            ],
-            'vehicles' => 'Matched to the return volume',
-            'cta' => 'Plan reverse logistics',
             'image' => 'images/photos/returns-cartons.webp',
             'alt' => 'Stacked cartons being sorted for return movement in a reverse logistics operation.',
             'width' => 1920,
@@ -123,4 +67,25 @@ class ServicesController extends Controller
             'position' => '58% 55%',
         ],
     ];
+
+    /**
+     * Each service with its current text.
+     *
+     * @return list<array{number: string, slug: string, title: string, type: string, description: string, points: list<string>, vehicles: string, cta: string, image: string, alt: string, width: int, height: int, position: string}>
+     */
+    public static function services(): array
+    {
+        return array_map(function (array $service): array {
+            $field = fn (string $name): string => SiteContent::text('services.service_'.(int) $service['number'].'_'.$name);
+
+            return $service + [
+                'title' => $field('title'),
+                'type' => $field('tag'),
+                'description' => $field('description'),
+                'points' => [$field('point_1'), $field('point_2'), $field('point_3')],
+                'vehicles' => $field('vehicles'),
+                'cta' => $field('cta'),
+            ];
+        }, self::SERVICES);
+    }
 }

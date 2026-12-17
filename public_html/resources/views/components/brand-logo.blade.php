@@ -1,9 +1,15 @@
 @props(['tone' => 'dark'])
 
+@php
+    $logoImage = \App\Models\SiteContent::text('general.logo_image');
+    $logoSize = is_file(public_path($logoImage)) ? getimagesize(public_path($logoImage)) : false;
+    [$logoWidth, $logoHeight] = $logoSize ?: [200, 183];
+@endphp
+
 <span {{ $attributes->merge(['class' => 'brand-logo brand-logo--'.$tone]) }}>
-    <img class="brand-logo__mark" src="{{ asset('images/icons/atyusha-mark.png') }}" alt="" width="200" height="183" decoding="async">
+    <img class="brand-logo__mark" src="{{ asset($logoImage) }}" alt="" width="{{ $logoWidth }}" height="{{ $logoHeight }}" decoding="async">
     <span class="brand-logo__text">
-        <span class="brand-logo__name">ATYUSHA</span>
-        <span class="brand-logo__sub">Logistics LLP</span>
+        <span class="brand-logo__name">@content('general.logo_name')</span>
+        <span class="brand-logo__sub">@content('general.logo_tagline')</span>
     </span>
 </span>

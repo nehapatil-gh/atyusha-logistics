@@ -76,7 +76,7 @@ class HomePageTest extends TestCase
             ->assertSee('tel:+919850352058', false)
             ->assertDontSee('Subscribe to our newsletter')
             ->assertDontSee('id="newsletter-email"', false)
-            ->assertDontSee('Facebook')
+            ->assertSee('aria-label="Facebook"', false)
             ->assertSee('Instagram')
             ->assertDontSee('TikTok')
             ->assertSee('WhatsApp')

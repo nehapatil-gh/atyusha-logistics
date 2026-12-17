@@ -1,28 +1,28 @@
 @php
     $processSteps = [
         [
-            'title' => 'Share the requirement',
-            'text' => 'Origin, destination, cargo type, weight and timeline, by phone, email or the quotation form.',
+            'title' => \App\Models\SiteContent::text('operations.step_1_title'),
+            'text' => \App\Models\SiteContent::text('operations.step_1_text'),
             'icon' => 'M6.5 3.5h7l4 4v13h-11v-17Z M13.5 3.5v4h4M9 12h6M9 15.5h6',
         ],
         [
-            'title' => 'Vehicle matched and placed',
-            'text' => 'From the Tata Ace to container trucks, we confirm a vehicle sized to your load and place it for loading.',
+            'title' => \App\Models\SiteContent::text('operations.step_2_title'),
+            'text' => \App\Models\SiteContent::text('operations.step_2_text'),
             'icon' => 'M3 7h12v10H3z M15 10h4l3 3v4h-7z',
         ],
         [
-            'title' => 'Loading and documentation',
-            'text' => 'Vehicle readiness checked before loading, with e-way bill support and consignment paperwork prepared for dispatch.',
+            'title' => \App\Models\SiteContent::text('operations.step_3_title'),
+            'text' => \App\Models\SiteContent::text('operations.step_3_text'),
             'icon' => 'm12 3.5 7 2.6v5.4c0 4.1-2.7 7.2-7 9-4.3-1.8-7-4.9-7-9V6.1l7-2.6Z m8.8 11.8 2.1 2.1 4.5-4.6',
         ],
         [
-            'title' => 'In-transit coordination',
-            'text' => 'Route and delivery updates from one accountable operations team, backed by 24/7 operational support.',
+            'title' => \App\Models\SiteContent::text('operations.step_4_title'),
+            'text' => \App\Models\SiteContent::text('operations.step_4_text'),
             'icon' => 'M19 10.1c0 5-7 10.2-7 10.2S5 15.1 5 10.1a7 7 0 1 1 14 0Z M12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z',
         ],
         [
-            'title' => 'Delivery and POD',
-            'text' => 'Delivery confirmed with POD and E-POD, and MIS reporting so your team has a clear record of every movement.',
+            'title' => \App\Models\SiteContent::text('operations.step_5_title'),
+            'text' => \App\Models\SiteContent::text('operations.step_5_text'),
             'icon' => 'm5 12.5 4.2 4.2L19 7',
         ],
     ];
@@ -32,9 +32,9 @@
     <div class="container">
         <div class="svc-process__head">
             <div data-reveal>
-                <p class="eyebrow">Operations workflow</p>
-                <h3 class="ops-flow__title" id="svc-process-title">One accountable team, from enquiry to proof of delivery.</h3>
-                <p class="svc-process__intro">Every service follows the same coordinated flow, so you always know who is handling your load.</p>
+                <p class="eyebrow">@content('operations.workflow_eyebrow')</p>
+                <h3 class="ops-flow__title" id="svc-process-title">@content('operations.workflow_title')</h3>
+                <p class="svc-process__intro">@content('operations.workflow_intro')</p>
             </div>
         </div>
 
