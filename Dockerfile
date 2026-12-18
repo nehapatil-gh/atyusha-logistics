@@ -14,7 +14,8 @@ WORKDIR /var/www/html
 COPY public_html/ ./
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
-    && chown -R www-data:www-data storage bootstrap/cache
+    && mkdir -p uploads/site \
+    && chown -R www-data:www-data storage bootstrap/cache uploads
 
 # Listen on the port EthioDeploy provides.
 ENV PORT=3000
